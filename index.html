@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Mono&family=Michroma&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <title>ARSTE</title>
 </head>
 <body class="t-blue arste-home" id="top">
@@ -599,20 +599,21 @@
           <div class="panel-line"><span>ABOUT.TXT</span></div>
           <div class="about-copy">
             <h2 id="about-title">su di me</h2>
-            <!-- Sostituisci questo testo con la tua presentazione. -->
-            <p>Scrivi qui qualcosa su di te, su quello che fai e su quello che ti interessa.<span class="cursor" aria-hidden="true"></span></p>
+            <!-- SU DI ME: sostituisci solo la frase qui sotto, lasciando lo span finale. -->
+            <p id="about-text">Scrivi qui qualcosa su di te, su quello che fai e su quello che ti interessa.<span class="cursor" aria-hidden="true"></span></p>
           </div>
         </section>
       </div>
 
       <nav class="arste-links" aria-label="Esplora ARSTE">
-        <span class="links-label">SELECT A DIRECTORY /</span>
-        <a href="lavori.html" data-type="i miei lavori"><span class="link-prefix" aria-hidden="true">&gt; 01 / </span><span class="type-target">i miei lavori</span><span class="link-arrow" aria-hidden="true">↗</span></a>
-        <a href="ispirazioni.html" data-type="le mie ispirazioni"><span class="link-prefix" aria-hidden="true">&gt; 02 / </span><span class="type-target">le mie ispirazioni</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+        <span class="links-label">SELECT /</span>
+        <button type="button" class="directory" data-type="i miei lavori" data-message="sono (ancora) troppo timido"><span class="link-prefix" aria-hidden="true">&gt; 01 / </span><span class="type-target">i miei lavori</span></button>
+        <button type="button" class="directory" data-type="le mie ispirazioni" data-message="sono (ancora) troppo stanco di essere performativo"><span class="link-prefix" aria-hidden="true">&gt; 02 / </span><span class="type-target">le mie ispirazioni</span></button>
       </nav>
       <footer class="arste-footer"><span>© ARSTE</span><a href="#top">TORNA SU ↑</a></footer>
     </section>
   </main>
-  <script src="script.js?v=12"></script>
+  <div class="home-toast" id="home-toast" role="status" aria-live="polite" aria-atomic="true" hidden><span class="home-toast-text" aria-hidden="true"></span><span class="terminal-caret" aria-hidden="true"></span></div>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

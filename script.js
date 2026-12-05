@@ -220,8 +220,8 @@
 (function () {
   const el = document.getElementById('transmission-text');
   if (!el) return;
-  // All'avvio: somma cifre di HH:MM:SS mod 36 (resto 0 → frase 1).
-  // Ogni 10 s: numero di posizione +5, ricominciando dopo l'ultima.
+  // La prima frase dipende dalle cifre di HH:MM:SS; la stessa somma
+  // genera sempre lo stesso ordine casuale delle frasi successive.
   const phrases = [
     { number: 1, text: 'maybe we should both make real friends!' },
     { number: 2, text: 'heaven has forsaken the masturbator' },
@@ -263,6 +263,28 @@
   const timeDigits = new Date().toLocaleTimeString('it-IT', { hour12: false }).match(/\d/g) || [];
   const digitSum = timeDigits.reduce((sum, digit) => sum + Number(digit), 0);
   let index = digitSum % phrases.length;
+  function seededRandom(seed) {
+    let state = seed >>> 0;
+    return () => {
+      state = (state + 0x6D2B79F5) >>> 0;
+      let value = state;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const random = seededRandom(digitSum);
+  let remaining = [];
+  function chooseNextIndex() {
+    if (!remaining.length) {
+      remaining = phrases.map((_, position) => position).filter((position) => position !== index);
+      for (let position = remaining.length - 1; position > 0; position--) {
+        const other = Math.floor(random() * (position + 1));
+        [remaining[position], remaining[other]] = [remaining[other], remaining[position]];
+      }
+    }
+    index = remaining.pop();
+  }
 
   function currentText() {
     return phrases[index].text;
@@ -275,7 +297,7 @@
     el.textContent = text.slice(0, position);
     if (position > 0) window.setTimeout(() => erase(text, delay, position - 1), delay);
     else {
-      index = (index + 5) % phrases.length;
+      chooseNextIndex();
       startPhrase();
     }
   }
@@ -290,9 +312,9 @@
   startPhrase();
 })();
 
-/* Le due directory compaiono digitandosi quando entrano nello schermo. */
+/* Le due voci compaiono digitandosi quando entrano nello schermo. */
 (function () {
-  const links = Array.from(document.querySelectorAll('.arste-links a[data-type]'));
+  const links = Array.from(document.querySelectorAll('.arste-links button[data-type]'));
   if (!links.length || !('IntersectionObserver' in window) ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver((entries) => {
@@ -315,5 +337,38 @@
     });
   }, { threshold: .35 });
   links.forEach((link) => observer.observe(link));
+})();
+
+/* I pulsanti 01/02 digitano un messaggio temporaneo in alto a sinistra. */
+(function () {
+  const toast = document.getElementById('home-toast');
+  if (!toast) return;
+  const text = toast.querySelector('.home-toast-text');
+  let typingTimer;
+  let hideTimer;
+  let generation = 0;
+  document.querySelectorAll('.arste-links button[data-message]').forEach((button) => {
+    button.addEventListener('click', () => {
+      clearTimeout(typingTimer);
+      clearTimeout(hideTimer);
+      const current = ++generation;
+      const message = button.dataset.message;
+      text.textContent = '';
+      toast.setAttribute('aria-label', message);
+      toast.hidden = false;
+      let position = 0;
+      function typeMessage() {
+        if (generation !== current) return;
+        position += 1;
+        text.textContent = message.slice(0, position);
+        if (position < message.length) typingTimer = setTimeout(typeMessage, 24);
+      }
+      typingTimer = setTimeout(typeMessage, 24);
+      hideTimer = setTimeout(() => {
+        toast.hidden = true;
+        generation++;
+      }, 3000);
+    });
+  });
 })();
 

@@ -3,7 +3,8 @@ ARSTE — sito statico aggiornato
 Apri index.html per vedere la pagina iniziale. Per aggiornare GitHub Pages,
 carica nella radice del tuo repository il contenuto di questo archivio,
 sostituendo index.html, style.css e script.js e aggiungendo la cartella antenne.
-Le pagine lavori.html e ispirazioni.html sono incluse nel pacchetto completo.
+Le pagine lavori.html e ispirazioni.html sono incluse nel pacchetto completo,
+ma i pulsanti 01 e 02 sulla home non aprono quelle pagine.
 
 FOTOGRAFIE
 Le 14 immagini inviate sono già nella cartella antenne, rinominate casualmente
@@ -53,9 +54,20 @@ PERSONALIZZAZIONE
 Il testo di presentazione è in index.html. Le frasi sono nell'elenco
 «phrases» di script.js: sono inserite tutte le 36 frasi numerate.
 Al caricamento, la somma delle cifre dell'ora locale HH:MM:SS modulo 36
-sceglie la prima frase (resto 0 → numero 1). Ogni 10 secondi si
-avanza di cinque posizioni, tornando all'inizio dopo la 36; in questo
-modo si visitano tutte le 36 frasi prima di ripetere una posizione.
+sceglie la prima frase (resto 0 → numero 1). Le successive sono
+mescolate da un generatore casuale con quella stessa somma come seme:
+riaprendo il sito con la stessa somma si ottiene lo stesso ordine. Ogni
+10 secondi compare una nuova frase; tutte le 36 vengono mostrate prima
+di ricominciare e due frasi uguali non si susseguono.
+Per scrivere la tua presentazione, apri index.html e cerca
+<p id="about-text">. Sostituisci la frase fra questo tag e lo
+<span class="cursor"> finale: lascia lo span al suo posto perché
+mostra il cursore alla fine del testo.
+Se premi 01 compare in alto a sinistra un riquadro bianco che digita
+"sono (ancora) troppo timido"; se premi 02 digita
+"sono (ancora) troppo stanco di essere performativo". Il riquadro
+scompare dopo tre secondi. I messaggi si cambiano con l'attributo
+data-message dei due pulsanti in index.html.
 Le frasi francesi 7 e 29 hanno sintassi e accenti corretti.
 La frase va a capo appena raggiunge metà della larghezza dello schermo.
 Il titolo usa Bodoni Moda in tondo come approssimazione
@@ -77,6 +89,6 @@ Il sito non richiede build, framework o installazione.
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp. index.html richiama style.css?v=12 e
-script.js?v=12 per evitare la vecchia versione in cache. Dopo la pubblicazione
+antenne con 01.webp ... 14.webp. index.html richiama style.css?v=13 e
+script.js?v=13 per evitare la vecchia versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).
