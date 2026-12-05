@@ -284,7 +284,7 @@ body.arste-home::before { display: none; }
   --arste-size: clamp(6.5rem, 21vw, 25rem);
   --alias-left-offset: clamp(18px, 3.5vw, 55px); /* più alto = più a sinistra */
   --alias-top-gap: clamp(5.5rem, 14vw, 15rem);   /* più alto = più sopra */
-  --alias-size: clamp(2.75rem, 5.5vw, 5.5rem); /* +10% */
+  --alias-size: clamp(2.75rem, 7vw, 7.5rem); /* +10% */
   position: sticky; top: 0; height: 100svh; min-height: 530px;
   overflow: hidden; background: #5275a2;
 }
