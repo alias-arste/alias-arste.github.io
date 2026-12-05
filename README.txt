@@ -24,18 +24,21 @@ di sistema per la riduzione del movimento.
 
 MODIFICHE VISIVE
 Il titolo ARSTE è dritto, in tondo, più in basso e a sinistra. «(alias)»
-tocca il titolo da sopra, è dritto ed è parzialmente fuori dallo schermo.
+è dritto, ingrandito e allineato al suo bordo sinistro.
 ARSTE ha soltanto un breve glitch RGB: scatta dopo 4 secondi e poi ogni
 30 secondi, senza blocchi canvas né inversione dei colori.
 La figura ASCII del file Markdown è spostata verso il centro e parte
-oltre il bordo superiore della schermata. Con lo scroll ASCII scende lentamente, alias
-scende più velocemente, ARSTE scende ancora più velocemente.
+oltre il bordo superiore della schermata. Con lo scroll ASCII scende
+lentamente, ARSTE più velocemente e alias ancora più velocemente.
 La figura è più grande nella prima schermata; un suo frammento, leggermente
 più piccolo e non centrato, è visibile nel riquadro laterale, senza scritte.
 La spada dentro il riquadro si muove lentamente durante lo scroll.
 Il contatore delle antenne e l'invito allo scroll sono stati rimossi.
-Alias è il 10% più grande e spostato a destra per toccare ARSTE;
-la distanza di ARSTE dal bordo sinistro è stata ridotta del 30%.
+Alias è stato ingrandito ancora del 20% e ha lo stesso bordo sinistro
+di ARSTE; le due scritte sono quasi sovrapposte in verticale.
+Alias scende più velocemente di ARSTE con lo scroll.
+Nel riquadro di presentazione restano ABOUT.TXT e il testo; il cursore
+lampeggia alla fine del paragrafo, senza le scritte ARSTE ed END OF FILE.
 Il gradiente parte sotto la prima schermata e diventa pienamente opaco
 prima che il titolo smetta di rimanere fermo durante lo scroll.
 La cornice della home è stata eliminata.
@@ -44,18 +47,26 @@ Michroma, lo stesso carattere dei numeri in alto a sinistra nella
 versione precedente.
 
 PERSONALIZZAZIONE
-Il testo di presentazione è in index.html. Le due frasi sono nell'elenco
-«phrases» di script.js. Il titolo usa Bodoni Moda in tondo come approssimazione
+Il testo di presentazione è in index.html. Le frasi sono nell'elenco
+«phrases» di script.js: i numeri 1–10 hanno ciascuno un campo text.
+Sostituisci text: '' con la tua frase tra gli apici. Al caricamento,
+la somma delle cifre dell'ora HH:MM:SS mod 5 sceglie una delle prime
+cinque posizioni (resto 0 → numero 1). Ogni 10 secondi il numero
+avanza di 5, tornando all'inizio dopo l'ultima posizione. Con 10
+frasi, per esempio, la 1 alterna con la 6 e la 2 con la 7.
+Finché ci sono campi vuoti vengono mostrate le frasi già compilate.
+La frase va a capo appena raggiunge metà della larghezza dello schermo.
+Il titolo usa Bodoni Moda in tondo come approssimazione
 del riferimento: per avere il carattere esatto occorre il relativo font.
 Per modificare dimensioni e posizione, apri style.css e cerca
 "REGOLAZIONI MANUALI" nella regola .antenna-sticky:
 --arste-size cambia la grandezza; --arste-top sposta in verticale;
 --arste-left sposta in orizzontale. --alias-size cambia la grandezza;
---alias-top-gap regola quanto alias sale sopra ARSTE;
---alias-left-offset regola quanto alias si sposta verso sinistra.
+--alias-top-gap regola quanto alias sale sopra ARSTE. Il bordo sinistro
+di alias coincide automaticamente con quello di ARSTE.
 Su schermi stretti controlla anche i due valori ridefiniti nel blocco
 @media (max-width: 680px). Per le velocità di scroll cerca
-"Parallasse della home" in script.js: .06 per ASCII, .10 per alias,
+"Parallasse della home" in script.js: .06 per ASCII, .19 per alias,
 .14 per ARSTE. Aumenta un numero per accelerare quell'elemento.
 
 Il sito non richiede build, framework o installazione.
@@ -63,6 +74,6 @@ Il sito non richiede build, framework o installazione.
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp. index.html richiama style.css?v=8 e
-script.js?v=8 per evitare la vecchia versione in cache. Dopo la pubblicazione
+antenne con 01.webp ... 14.webp. index.html richiama style.css?v=9 e
+script.js?v=9 per evitare la vecchia versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).

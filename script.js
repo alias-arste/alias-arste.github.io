@@ -112,7 +112,7 @@
     pending = false;
     const scroll = Math.max(0, -stage.getBoundingClientRect().top);
     sticky.style.setProperty('--ascii-shift', `${(scroll * .06).toFixed(1)}px`);
-    sticky.style.setProperty('--alias-shift', `${(scroll * .10).toFixed(1)}px`);
+    sticky.style.setProperty('--alias-shift', `${(scroll * .19).toFixed(1)}px`);
     sticky.style.setProperty('--arste-shift', `${(scroll * .14).toFixed(1)}px`);
     if (aboutWindow) {
       const inside = Math.max(0, window.innerHeight - aboutWindow.getBoundingClientRect().top);
@@ -188,29 +188,54 @@
 (function () {
   const el = document.getElementById('transmission-text');
   if (!el) return;
+  // Scrivi le frasi tra virgolette: i numeri 1–10 sono già predisposti.
+  // All'avvio: somma cifre di HH:MM:SS mod 5 (resto 0 → frase 1).
+  // Ogni 10 s: numero di posizione +5, ricominciando dopo l'ultima.
   const phrases = [
-    'maybe we should both make real friends',
-    'heaven has forsaken the masturbator'
+    { number: 1, text: 'maybe we should both make real friends' },
+    { number: 2, text: 'heaven has forsaken the masturbator' },
+    { number: 3, text: '' },
+    { number: 4, text: '' },
+    { number: 5, text: '' },
+    { number: 6, text: '' },
+    { number: 7, text: '' },
+    { number: 8, text: '' },
+    { number: 9, text: '' },
+    { number: 10, text: '' }
   ];
-  let index = 0;
-  const typeDelay = 43;
-  const eraseDelay = 34;
-  function type(text, position = 0) {
-    el.textContent = text.slice(0, position);
-    if (position < text.length) window.setTimeout(() => type(text, position + 1), typeDelay);
+  const filled = phrases.filter((phrase) => phrase.text.trim());
+  if (!filled.length) return;
+  const timeDigits = new Date().toLocaleTimeString('it-IT', { hour12: false }).match(/\d/g) || [];
+  const digitSum = timeDigits.reduce((sum, digit) => sum + Number(digit), 0);
+  const initialIndex = digitSum % 5;
+  let index = initialIndex;
+
+  function currentText() {
+    const text = phrases[index].text.trim();
+    // Durante la compilazione dei numeri vuoti, alterna quelle già scritte.
+    return text || filled[(initialIndex + Math.floor(index / 5)) % filled.length].text;
   }
-  function erase(text, position = text.length) {
+  function type(text, delay, position = 0) {
     el.textContent = text.slice(0, position);
-    if (position > 0) window.setTimeout(() => erase(text, position - 1), eraseDelay);
-    else { index = (index + 1) % phrases.length; type(phrases[index]); schedule(); }
+    if (position < text.length) window.setTimeout(() => type(text, delay, position + 1), delay);
   }
-  function schedule() {
-    const text = phrases[index];
-    window.setTimeout(() => erase(text), 10_000 - text.length * eraseDelay);
+  function erase(text, delay, position = text.length) {
+    el.textContent = text.slice(0, position);
+    if (position > 0) window.setTimeout(() => erase(text, delay, position - 1), delay);
+    else {
+      index = (index + 5) % phrases.length;
+      startPhrase();
+    }
+  }
+  function startPhrase() {
+    const text = currentText();
+    const typeDelay = Math.max(1, Math.min(43, Math.floor(3500 / text.length)));
+    const eraseDelay = Math.max(1, Math.min(34, Math.floor(1500 / text.length)));
+    type(text, typeDelay);
+    window.setTimeout(() => erase(text, eraseDelay), 10_000 - text.length * eraseDelay);
   }
   el.textContent = '';
-  type(phrases[0]);
-  schedule();
+  startPhrase();
 })();
 
 /* Le due directory compaiono digitandosi quando entrano nello schermo. */
