@@ -93,6 +93,7 @@
 (function () {
   const stage = document.querySelector('.antenna-stage');
   const sticky = stage && stage.querySelector('.antenna-sticky');
+  const aboutWindow = document.querySelector('.about-index');
   if (!sticky) return;
   let pending = false;
   function update() {
@@ -101,6 +102,10 @@
     sticky.style.setProperty('--ascii-shift', `${(scroll * .06).toFixed(1)}px`);
     sticky.style.setProperty('--alias-shift', `${(scroll * .10).toFixed(1)}px`);
     sticky.style.setProperty('--arste-shift', `${(scroll * .14).toFixed(1)}px`);
+    if (aboutWindow) {
+      const inside = Math.max(0, window.innerHeight - aboutWindow.getBoundingClientRect().top);
+      aboutWindow.style.setProperty('--about-ascii-shift', `${Math.min(inside * .04, 55).toFixed(1)}px`);
+    }
   }
   function requestUpdate() {
     if (pending) return;
@@ -133,7 +138,6 @@
 (function () {
   const photo = document.getElementById('antenna-photo');
   if (!photo) return;
-  const count = document.getElementById('antenna-count');
 
   // Le 14 fotografie fornite sono in antenne/01.webp ... antenne/14.webp.
   const sources = Array.from({ length: 14 }, (_, n) => `antenne/${String(n + 1).padStart(2, '0')}.webp`);
@@ -141,7 +145,6 @@
   const digitSum = digits.reduce((sum, digit) => sum + Number(digit), 0);
   let current = digitSum % sources.length; // resto 0 = foto 01; resto 13 = foto 14.
   const show = () => {
-    count.textContent = `${String(current + 1).padStart(2, '0')} / ${sources.length}`;
     photo.style.backgroundImage = `url("${sources[current]}")`;
     photo.classList.add('has-photo');
     photo.setAttribute('aria-label', `Fotografia di un'antenna, ${current + 1} di ${sources.length}`);

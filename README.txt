@@ -28,6 +28,11 @@ tocca il titolo da sopra, è dritto ed è parzialmente fuori dallo schermo.
 Il glitch è stato tolto dalla home. La figura ASCII del file Markdown è
 spostata verso il centro. Con lo scroll ASCII scende lentamente, alias
 scende più velocemente, ARSTE scende ancora più velocemente.
+La figura è più grande nella prima schermata; un suo frammento, leggermente
+più piccolo e non centrato, è visibile dietro il riquadro «01 ABOUT ME».
+Il contatore delle antenne e l'invito allo scroll sono stati rimossi.
+Alias è il 10% più grande; la distanza di ARSTE dal bordo sinistro è
+stata ridotta del 30%.
 Il gradiente parte sotto la prima schermata e diventa pienamente opaco
 prima che il titolo smetta di rimanere fermo durante lo scroll.
 La cornice della home è stata eliminata.
@@ -55,6 +60,6 @@ Il sito non richiede build, framework o installazione.
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp. index.html richiama style.css?v=6 e
-script.js?v=6 per evitare la vecchia versione in cache. Dopo la pubblicazione
+antenne con 01.webp ... 14.webp. index.html richiama style.css?v=7 e
+script.js?v=7 per evitare la vecchia versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).
