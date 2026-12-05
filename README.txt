@@ -13,16 +13,24 @@ Il sito usa tutte e 14 le fotografie. Riempiono la finestra con cover: su
 schermi con proporzioni diverse i bordi dell'immagine possono essere tagliati.
 
 SEQUENZA
-La foto corrente è il primo dei sedici fotogrammi rapidi (0,1 secondi
-ciascuno). La foto seguente, diciassettesima visualizzata, rimane per un
-minuto. Il ciclo poi riparte da quella foto e prosegue in ordine circolare.
+All'apertura somma le cifre dell'ora locale HH:MM:SS e prende il resto
+della divisione per 14 come indice iniziale (resto 0 → 01.webp,
+resto 13 → 14.webp). La foto iniziale è il primo di 24 fotogrammi,
+ciascuno mostrato per 0,05 secondi. Poi resta la foto successiva.
+Le raffiche iniziano ogni 23 secondi: 1,2 secondi di foto rapide e
+21,8 secondi di pausa. Si riparte dalla foto rimasta in pausa.
 La sequenza rapida è disattivata se è attiva la preferenza di sistema per
 la riduzione del movimento.
 
 MODIFICHE VISIVE
-Il titolo ARSTE è più in basso e non è ruotato. Il gradiente parte sotto la
-prima schermata e sale durante lo scroll; la cornice blu gli rimane sotto.
-Quando il gradiente copre la schermata, compare sopra una cornice bianca.
+Il titolo ARSTE è più in basso e non è ruotato. Sopra c'è la scritta
+corsiva «(alias)». ARSTE glitcha dopo 4 secondi, poi ogni 30 secondi,
+con gli stessi blocchi di colore della versione iniziale.
+Il gradiente parte sotto la prima schermata e sale durante lo scroll;
+la cornice resta sottile e bianca come sulle altre pagine.
+In alto a destra appare l'orario locale; le frasi a sinistra usano
+Michroma, lo stesso carattere dei numeri in alto a sinistra nella
+versione precedente.
 
 PERSONALIZZAZIONE
 Il testo di presentazione è in index.html. Le due frasi sono nell'elenco

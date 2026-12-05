@@ -42,8 +42,8 @@
 
 /* glitch a blocchi di pixel (stile datamosh) */
 (function () {
-  if (document.body.classList.contains("arste-home")) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const isHome = document.body.classList.contains("arste-home");
   const cv = document.createElement("canvas");
   cv.id = "mosh"; document.body.appendChild(cv);
   const ctx = cv.getContext("2d");
@@ -65,19 +65,19 @@
     };
     run();
   }
-  const titles = document.querySelectorAll(".stretch");
+  const titles = document.querySelectorAll(isHome ? ".arste-mark" : ".stretch");
   function auto() {
     if (titles.length) {
       const t = titles[Math.floor(Math.random() * titles.length)];
       const q = t.getBoundingClientRect();
       if (q.bottom > 0 && q.top < innerHeight) {
-        t.classList.add("burst"); setTimeout(() => t.classList.remove("burst"), 320);
+        t.classList.add("burst"); setTimeout(() => t.classList.remove("burst"), isHome ? 700 : 320);
         burst(q.left + q.width / 2, q.top + q.height / 2, Math.max(120, q.width * .8));
       }
     }
-    setTimeout(auto, 4000 + Math.random() * 5000);
+    setTimeout(auto, isHome ? 30_000 : 4000 + Math.random() * 5000);
   }
-  setTimeout(auto, 1800);
+  setTimeout(auto, isHome ? 4_000 : 1800);
   document.querySelectorAll(".go, .work").forEach((el) => {
     el.addEventListener("mouseenter", () => {
       const q = el.getBoundingClientRect();
@@ -102,8 +102,8 @@
   });
 })();
 
-/* Home ARSTE: 16 fotogrammi da 100 ms, il 17° resta per 60 secondi.
-   La ripartenza include la foto in pausa come primo fotogramma. */
+/* Home ARSTE: l'ora locale HH:MM:SS decide la prima foto. Ogni 23 s
+   24 fotogrammi da 50 ms precedono la foto che rimane in pausa. */
 (function () {
   const photo = document.getElementById('antenna-photo');
   if (!photo) return;
@@ -112,41 +112,35 @@
 
   // Le 14 fotografie fornite sono in antenne/01.webp ... antenne/14.webp.
   const sources = Array.from({ length: 14 }, (_, n) => `antenne/${String(n + 1).padStart(2, '0')}.webp`);
-  const ready = Array(sources.length).fill(false);
-  let current = 0;
+  const digits = new Date().toLocaleTimeString('it-IT', { hour12: false }).match(/\d/g) || [];
+  const digitSum = digits.reduce((sum, digit) => sum + Number(digit), 0);
+  let current = digitSum % sources.length; // resto 0 = foto 01; resto 13 = foto 14.
   const show = () => {
     count.textContent = `${String(current + 1).padStart(2, '0')} / ${sources.length}`;
-    if (ready[current]) {
-      photo.style.backgroundImage = `url("${sources[current]}")`;
-      photo.classList.add('has-photo');
-      photo.setAttribute('aria-label', `Fotografia di un'antenna, ${current + 1} di ${sources.length}`);
-    } else {
-      photo.style.backgroundImage = '';
-      photo.classList.remove('has-photo');
-      photo.setAttribute('aria-label', 'Fotografia di un’antenna in caricamento');
-    }
+    photo.style.backgroundImage = `url("${sources[current]}")`;
+    photo.classList.add('has-photo');
+    photo.setAttribute('aria-label', `Fotografia di un'antenna, ${current + 1} di ${sources.length}`);
   };
-  sources.forEach((source, index) => {
+  sources.forEach((source) => {
     const image = new Image();
-    image.onload = () => { ready[index] = true; if (index === current) show(); };
     image.src = source;
   });
   show();
   if (reduced) return;
 
   function burst() {
-    let displayed = 1; // La foto corrente è il primo dei sedici fotogrammi rapidi.
+    let displayed = 1; // La foto corrente è il primo dei 24 fotogrammi rapidi.
     function next() {
       current = (current + 1) % sources.length;
       show();
-      if (displayed < 16) {
+      if (displayed < 24) {
         displayed += 1;
-        window.setTimeout(next, 100);
+        window.setTimeout(next, 50);
       } else {
-        window.setTimeout(burst, 60_000);
+        window.setTimeout(burst, 23_000 - 24 * 50);
       }
     }
-    window.setTimeout(next, 100);
+    window.setTimeout(next, 50);
   }
   burst();
 })();
@@ -207,17 +201,3 @@
   links.forEach((link) => observer.observe(link));
 })();
 
-/* La cornice blu rimane dietro il gradiente; quella bianca compare
-   quando il blu ha coperto quasi tutta la prima schermata. */
-(function () {
-  const fade = document.querySelector('.blue-fade');
-  const frame = document.querySelector('.antenna-frame');
-  if (!fade || !frame) return;
-  function updateFrame() {
-    const rect = fade.getBoundingClientRect();
-    frame.classList.toggle('visible', rect.top <= -rect.height * .7);
-  }
-  window.addEventListener('scroll', updateFrame, { passive: true });
-  window.addEventListener('resize', updateFrame);
-  updateFrame();
-})();
