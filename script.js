@@ -110,9 +110,8 @@
   const count = document.getElementById('antenna-count');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Inserisci le tue 13 immagini in antenne/01.jpg ... antenne/13.jpg.
-  // Se hanno altre estensioni, modifica i singoli nomi qui sotto.
-  const sources = Array.from({ length: 13 }, (_, n) => `antenne/${String(n + 1).padStart(2, '0')}.jpg`);
+  // Le 14 fotografie fornite sono in antenne/01.webp ... antenne/14.webp.
+  const sources = Array.from({ length: 14 }, (_, n) => `antenne/${String(n + 1).padStart(2, '0')}.webp`);
   const ready = Array(sources.length).fill(false);
   let current = 0;
   const show = () => {
@@ -124,7 +123,7 @@
     } else {
       photo.style.backgroundImage = '';
       photo.classList.remove('has-photo');
-      photo.setAttribute('aria-label', 'Anteprima di un’antenna; le fotografie saranno aggiunte in seguito');
+      photo.setAttribute('aria-label', 'Fotografia di un’antenna in caricamento');
     }
   };
   sources.forEach((source, index) => {
@@ -206,4 +205,19 @@
     });
   }, { threshold: .35 });
   links.forEach((link) => observer.observe(link));
+})();
+
+/* La cornice blu rimane dietro il gradiente; quella bianca compare
+   quando il blu ha coperto quasi tutta la prima schermata. */
+(function () {
+  const fade = document.querySelector('.blue-fade');
+  const frame = document.querySelector('.antenna-frame');
+  if (!fade || !frame) return;
+  function updateFrame() {
+    const rect = fade.getBoundingClientRect();
+    frame.classList.toggle('visible', rect.top <= -rect.height * .7);
+  }
+  window.addEventListener('scroll', updateFrame, { passive: true });
+  window.addEventListener('resize', updateFrame);
+  updateFrame();
 })();
