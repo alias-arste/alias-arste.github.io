@@ -279,7 +279,7 @@ body.arste-home::before { display: none; }
 .antenna-stage { height: 220svh; min-height: 1050px; position: relative; isolation: isolate; }
 .antenna-sticky {
   /* REGOLAZIONI MANUALI: modifica questi sei valori per titolo e alias. */
-  --arste-left: clamp(34px, 3vw, 110px); /* più alto = più a destra */
+  --arste-left: clamp(12px, 3vw, 110px); /* più alto = più a destra */
   --arste-top: 76%;                      /* più alto = più in basso */
   --arste-size: clamp(6.5rem, 21vw, 25rem);
   --alias-left-offset: clamp(60px, 10vw, 140px); /* più alto = più a sinistra */
