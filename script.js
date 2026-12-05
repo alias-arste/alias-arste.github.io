@@ -88,16 +88,28 @@
   });
 })();
 
-/* In home: soltanto inversione del titolo e copie RGB dietro il testo. */
+/* Parallasse della home: il gradiente sale con la pagina; i tre elementi
+   scendono al movimento del dito, a velocità diverse. */
 (function () {
-  const mark = document.querySelector('.arste-mark');
-  if (!mark) return;
-  function glitch() {
-    mark.classList.add('burst');
-    window.setTimeout(() => mark.classList.remove('burst'), 720);
-    window.setTimeout(glitch, 30_000);
+  const stage = document.querySelector('.antenna-stage');
+  const sticky = stage && stage.querySelector('.antenna-sticky');
+  if (!sticky) return;
+  let pending = false;
+  function update() {
+    pending = false;
+    const scroll = Math.max(0, -stage.getBoundingClientRect().top);
+    sticky.style.setProperty('--ascii-shift', `${(scroll * .06).toFixed(1)}px`);
+    sticky.style.setProperty('--alias-shift', `${(scroll * .10).toFixed(1)}px`);
+    sticky.style.setProperty('--arste-shift', `${(scroll * .14).toFixed(1)}px`);
   }
-  window.setTimeout(glitch, 4_000);
+  function requestUpdate() {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  update();
 })();
 
 /* lavori bloccati: messaggio temporaneo */

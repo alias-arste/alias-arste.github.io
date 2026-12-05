@@ -25,9 +25,9 @@ di sistema per la riduzione del movimento.
 MODIFICHE VISIVE
 Il titolo ARSTE è dritto, in tondo, più in basso e a sinistra. «(alias)»
 tocca il titolo da sopra, è dritto ed è parzialmente fuori dallo schermo.
-ARSTE glitcha dopo 4 secondi e poi ogni 30 secondi usando soltanto
-inversione dei colori e copie RGB dietro il testo (senza blocchi canvas).
-Sulla destra è inserita la figura ASCII del file Markdown ricevuto.
+Il glitch è stato tolto dalla home. La figura ASCII del file Markdown è
+spostata verso il centro. Con lo scroll ASCII scende lentamente, alias
+scende più velocemente, ARSTE scende ancora più velocemente.
 Il gradiente parte sotto la prima schermata e diventa pienamente opaco
 prima che il titolo smetta di rimanere fermo durante lo scroll.
 La cornice della home è stata eliminata.
@@ -39,12 +39,22 @@ PERSONALIZZAZIONE
 Il testo di presentazione è in index.html. Le due frasi sono nell'elenco
 «phrases» di script.js. Il titolo usa Bodoni Moda in tondo come approssimazione
 del riferimento: per avere il carattere esatto occorre il relativo font.
+Per modificare dimensioni e posizione, apri style.css e cerca
+"REGOLAZIONI MANUALI" nella regola .antenna-sticky:
+--arste-size cambia la grandezza; --arste-top sposta in verticale;
+--arste-left sposta in orizzontale. --alias-size cambia la grandezza;
+--alias-top-gap regola quanto alias sale sopra ARSTE;
+--alias-left-offset regola quanto alias si sposta verso sinistra.
+Su schermi stretti controlla anche i due valori ridefiniti nel blocco
+@media (max-width: 680px). Per le velocità di scroll cerca
+"Parallasse della home" in script.js: .06 per ASCII, .10 per alias,
+.14 per ARSTE. Aumenta un numero per accelerare quell'elemento.
 
 Il sito non richiede build, framework o installazione.
 
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp. index.html richiama style.css?v=5 e
-script.js?v=5 per evitare la vecchia versione in cache. Dopo la pubblicazione
+antenne con 01.webp ... 14.webp. index.html richiama style.css?v=6 e
+script.js?v=6 per evitare la vecchia versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).
