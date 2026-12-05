@@ -6,6 +6,18 @@
   tick(); setInterval(tick, 1000);
 })();
 
+/* In home: solo brevi copie RGB dietro ARSTE, senza canvas o inversione. */
+(function () {
+  const mark = document.querySelector('.arste-mark');
+  if (!mark) return;
+  function glitch() {
+    mark.classList.add('burst');
+    window.setTimeout(() => mark.classList.remove('burst'), 1200);
+    window.setTimeout(glitch, 30_000);
+  }
+  window.setTimeout(glitch, 4_000);
+})();
+
 /* linee sottili che collegano i riquadri al titolo (home) */
 (function () {
   const hero = document.querySelector(".hero");
@@ -104,7 +116,7 @@
     sticky.style.setProperty('--arste-shift', `${(scroll * .14).toFixed(1)}px`);
     if (aboutWindow) {
       const inside = Math.max(0, window.innerHeight - aboutWindow.getBoundingClientRect().top);
-      aboutWindow.style.setProperty('--about-ascii-shift', `${Math.min(inside * .04, 55).toFixed(1)}px`);
+      aboutWindow.style.setProperty('--about-ascii-shift', `${Math.min(inside * .12, 160).toFixed(1)}px`);
     }
   }
   function requestUpdate() {

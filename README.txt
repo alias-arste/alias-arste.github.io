@@ -25,14 +25,17 @@ di sistema per la riduzione del movimento.
 MODIFICHE VISIVE
 Il titolo ARSTE è dritto, in tondo, più in basso e a sinistra. «(alias)»
 tocca il titolo da sopra, è dritto ed è parzialmente fuori dallo schermo.
-Il glitch è stato tolto dalla home. La figura ASCII del file Markdown è
-spostata verso il centro. Con lo scroll ASCII scende lentamente, alias
+ARSTE ha soltanto un breve glitch RGB: scatta dopo 4 secondi e poi ogni
+30 secondi, senza blocchi canvas né inversione dei colori.
+La figura ASCII del file Markdown è spostata verso il centro e parte
+oltre il bordo superiore della schermata. Con lo scroll ASCII scende lentamente, alias
 scende più velocemente, ARSTE scende ancora più velocemente.
 La figura è più grande nella prima schermata; un suo frammento, leggermente
-più piccolo e non centrato, è visibile dietro il riquadro «01 ABOUT ME».
+più piccolo e non centrato, è visibile nel riquadro laterale, senza scritte.
+La spada dentro il riquadro si muove lentamente durante lo scroll.
 Il contatore delle antenne e l'invito allo scroll sono stati rimossi.
-Alias è il 10% più grande; la distanza di ARSTE dal bordo sinistro è
-stata ridotta del 30%.
+Alias è il 10% più grande e spostato a destra per toccare ARSTE;
+la distanza di ARSTE dal bordo sinistro è stata ridotta del 30%.
 Il gradiente parte sotto la prima schermata e diventa pienamente opaco
 prima che il titolo smetta di rimanere fermo durante lo scroll.
 La cornice della home è stata eliminata.
@@ -60,6 +63,6 @@ Il sito non richiede build, framework o installazione.
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp. index.html richiama style.css?v=7 e
-script.js?v=7 per evitare la vecchia versione in cache. Dopo la pubblicazione
+antenne con 01.webp ... 14.webp. index.html richiama style.css?v=8 e
+script.js?v=8 per evitare la vecchia versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).
