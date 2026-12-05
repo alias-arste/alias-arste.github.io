@@ -25,9 +25,10 @@ di sistema per la riduzione del movimento.
 MODIFICHE VISIVE
 Il titolo ARSTE è dritto, in tondo, più in basso e a sinistra. «(alias)»
 è dritto, ingrandito e allineato al suo bordo sinistro.
-ARSTE ha un glitch RGB in tre frammenti successivi dietro il titolo:
-rosso in alto a sinistra, verde centrale a destra, blu in basso a sinistra.
-Scatta dopo 4 secondi e poi ogni 30 secondi, senza blocchi canvas.
+ARSTE ha un glitch RGB rapido: tre ritagli cambiano colore, posizione e
+terzo visibile 16 volte in 0,8 secondi. I colori sono sempre rosso,
+verde e blu, permutati tra i tre ritagli. La prima raffica scatta dopo
+2,5 secondi, poi una nuova raffica inizia ogni 20 secondi.
 La figura ASCII del file Markdown è spostata verso il centro e parte
 oltre il bordo superiore della schermata. Con lo scroll ASCII scende
 lentamente, ARSTE più velocemente e alias ancora più velocemente.
@@ -37,6 +38,7 @@ La spada dentro il riquadro si muove lentamente durante lo scroll.
 Il contatore delle antenne e l'invito allo scroll sono stati rimossi.
 Alias è stato ingrandito ancora del 20% e ancorato al bordo superiore
 sinistro di ARSTE come nella posizione indicata nello screenshot.
+Alias è stato abbassato del 10% della sua altezza.
 Alias scende più velocemente di ARSTE con lo scroll.
 Nel riquadro di presentazione restano ABOUT.TXT e il testo; il cursore
 lampeggia alla fine del paragrafo, senza le scritte ARSTE ed END OF FILE.
@@ -49,13 +51,12 @@ versione precedente.
 
 PERSONALIZZAZIONE
 Il testo di presentazione è in index.html. Le frasi sono nell'elenco
-«phrases» di script.js: i numeri 1–10 hanno ciascuno un campo text.
-Sostituisci text: '' con la tua frase tra gli apici. Al caricamento,
-la somma delle cifre dell'ora HH:MM:SS mod 5 sceglie una delle prime
-cinque posizioni (resto 0 → numero 1). Ogni 10 secondi il numero
-avanza di 5, tornando all'inizio dopo l'ultima posizione. Con 10
-frasi, per esempio, la 1 alterna con la 6 e la 2 con la 7.
-Finché ci sono campi vuoti vengono mostrate le frasi già compilate.
+«phrases» di script.js: sono inserite tutte le 36 frasi numerate.
+Al caricamento, la somma delle cifre dell'ora locale HH:MM:SS modulo 36
+sceglie la prima frase (resto 0 → numero 1). Ogni 10 secondi si
+avanza di cinque posizioni, tornando all'inizio dopo la 36; in questo
+modo si visitano tutte le 36 frasi prima di ripetere una posizione.
+Le frasi francesi 7 e 29 hanno sintassi e accenti corretti.
 La frase va a capo appena raggiunge metà della larghezza dello schermo.
 Il titolo usa Bodoni Moda in tondo come approssimazione
 del riferimento: per avere il carattere esatto occorre il relativo font.
@@ -64,6 +65,7 @@ Per modificare dimensioni e posizione, apri style.css e cerca
 --arste-size cambia la grandezza; --arste-top sposta in verticale;
 --arste-left sposta in orizzontale. --alias-size cambia la grandezza;
 --alias-overlap regola quanto alias entra nel bordo superiore di ARSTE.
+--alias-lower regola quanto alias scende rispetto a quel punto.
 Alias è ancorato ad ARSTE: spostare il titolo sposta anche alias.
 Su schermi stretti controlla anche i due valori ridefiniti nel blocco
 @media (max-width: 680px). Per le velocità di scroll cerca
@@ -75,6 +77,6 @@ Il sito non richiede build, framework o installazione.
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp. index.html richiama style.css?v=10 e
-script.js?v=10 per evitare la vecchia versione in cache. Dopo la pubblicazione
+antenne con 01.webp ... 14.webp. index.html richiama style.css?v=12 e
+script.js?v=12 per evitare la vecchia versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).

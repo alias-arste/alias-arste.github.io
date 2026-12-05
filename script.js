@@ -6,16 +6,48 @@
   tick(); setInterval(tick, 1000);
 })();
 
-/* In home: rosso in alto, verde al centro, blu in basso, uno dopo l'altro. */
+/* In home: tre ritagli cambiano rapidamente posizione e permutano RGB. */
 (function () {
   const mark = document.querySelector('.arste-mark');
   if (!mark) return;
+  const slices = Array.from(mark.querySelectorAll('.rgb-slice'));
+  const colors = ['#ff3b30', '#00ff5a', '#1d5bff'];
+  const thirds = [[0, 66.667], [33.333, 33.333], [66.667, 0]];
+  const shuffle = (values) => {
+    const result = [...values];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  };
   function glitch() {
-    mark.classList.add('burst');
-    window.setTimeout(() => mark.classList.remove('burst'), 900);
-    window.setTimeout(glitch, 30_000);
+    let frame = 0;
+    function paint() {
+      if (frame === 16) {
+        mark.classList.remove('glitching');
+        return;
+      }
+      const frameColors = shuffle(colors);
+      const frameThirds = shuffle(thirds);
+      slices.forEach((slice, index) => {
+        const [top, bottom] = frameThirds[index];
+        const left = Math.floor(Math.random() * 12);
+        const right = Math.floor(Math.random() * 12);
+        const x = Math.floor(Math.random() * 37) - 18;
+        const y = Math.floor(Math.random() * 11) - 5;
+        slice.style.color = frameColors[index];
+        slice.style.clipPath = `inset(${top}% ${right}% ${bottom}% ${left}%)`;
+        slice.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      mark.classList.add('glitching');
+      frame += 1;
+      window.setTimeout(paint, 50);
+    }
+    paint();
+    window.setTimeout(glitch, 20_000);
   }
-  window.setTimeout(glitch, 4_000);
+  window.setTimeout(glitch, 2_500);
 })();
 
 /* linee sottili che collegano i riquadri al titolo (home) */
@@ -188,8 +220,7 @@
 (function () {
   const el = document.getElementById('transmission-text');
   if (!el) return;
-  // Scrivi le frasi tra virgolette: i numeri 1–10 sono già predisposti.
-  // All'avvio: somma cifre di HH:MM:SS mod 5 (resto 0 → frase 1).
+  // All'avvio: somma cifre di HH:MM:SS mod 36 (resto 0 → frase 1).
   // Ogni 10 s: numero di posizione +5, ricominciando dopo l'ultima.
   const phrases = [
     { number: 1, text: 'maybe we should both make real friends!' },
@@ -198,7 +229,7 @@
     { number: 4, text: 'i was in brooklyn' },
     { number: 5, text: 'a stranger in the streets... could you tell me you love me???' },
     { number: 6, text: 'i love my computer' },
-    { number: 7, text: 'j\'envie de fuck mon ordinateur' },
+    { number: 7, text: 'j\'ai envie de baiser mon ordinateur' },
     { number: 8, text: 'hard times call for love crimes' },
     { number: 9, text: 'pop rock electronic rap rock n roll bass bomb supersonic won\'t you take me home??' },
     { number: 10, text: 'is my face too disgusting for open casket?' },
@@ -220,7 +251,7 @@
     { number: 26, text: 'cotton candy majin buu soft pink matter close my eyes and fall into you pleasure over matter' },
     { number: 27, text: '@@@@@' },
     { number: 28, text: 'all the scars you can see they\'re permanent i am not' },
-    { number: 29, text: 'quelqu\'un qui a la meme ecriture que elle' },
+    { number: 29, text: 'quelqu\'un qui a la même écriture qu\'elle' },
     { number: 30, text: 'I\'d kill them I\'D KILL THEM' },
     { number: 31, text: 'you are the girl the one I want I would never do anything to bring you harm get a little closer to me I\'ll keep you warm candle in the dark I can take you through the storm' },
     { number: 32, text: 'we shouldn\'t fight, eeeeeeembrace you tight' },
@@ -229,17 +260,12 @@
     { number: 35, text: 'the way it melts, i want to melt into you' },
     { number: 36, text: 'msmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsms' },
   ];
-  const filled = phrases.filter((phrase) => phrase.text.trim());
-  if (!filled.length) return;
   const timeDigits = new Date().toLocaleTimeString('it-IT', { hour12: false }).match(/\d/g) || [];
   const digitSum = timeDigits.reduce((sum, digit) => sum + Number(digit), 0);
-  const initialIndex = digitSum % 5;
-  let index = initialIndex;
+  let index = digitSum % phrases.length;
 
   function currentText() {
-    const text = phrases[index].text.trim();
-    // Durante la compilazione dei numeri vuoti, alterna quelle già scritte.
-    return text || filled[(initialIndex + Math.floor(index / 5)) % filled.length].text;
+    return phrases[index].text;
   }
   function type(text, delay, position = 0) {
     el.textContent = text.slice(0, position);
