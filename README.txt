@@ -25,8 +25,9 @@ di sistema per la riduzione del movimento.
 MODIFICHE VISIVE
 Il titolo ARSTE è dritto, in tondo, più in basso e a sinistra. «(alias)»
 è dritto, ingrandito e allineato al suo bordo sinistro.
-ARSTE ha soltanto un breve glitch RGB: scatta dopo 4 secondi e poi ogni
-30 secondi, senza blocchi canvas né inversione dei colori.
+ARSTE ha un glitch RGB in tre frammenti successivi dietro il titolo:
+rosso in alto a sinistra, verde centrale a destra, blu in basso a sinistra.
+Scatta dopo 4 secondi e poi ogni 30 secondi, senza blocchi canvas.
 La figura ASCII del file Markdown è spostata verso il centro e parte
 oltre il bordo superiore della schermata. Con lo scroll ASCII scende
 lentamente, ARSTE più velocemente e alias ancora più velocemente.
@@ -34,8 +35,8 @@ La figura è più grande nella prima schermata; un suo frammento, leggermente
 più piccolo e non centrato, è visibile nel riquadro laterale, senza scritte.
 La spada dentro il riquadro si muove lentamente durante lo scroll.
 Il contatore delle antenne e l'invito allo scroll sono stati rimossi.
-Alias è stato ingrandito ancora del 20% e ha lo stesso bordo sinistro
-di ARSTE; le due scritte sono quasi sovrapposte in verticale.
+Alias è stato ingrandito ancora del 20% e ancorato al bordo superiore
+sinistro di ARSTE come nella posizione indicata nello screenshot.
 Alias scende più velocemente di ARSTE con lo scroll.
 Nel riquadro di presentazione restano ABOUT.TXT e il testo; il cursore
 lampeggia alla fine del paragrafo, senza le scritte ARSTE ed END OF FILE.
@@ -62,8 +63,8 @@ Per modificare dimensioni e posizione, apri style.css e cerca
 "REGOLAZIONI MANUALI" nella regola .antenna-sticky:
 --arste-size cambia la grandezza; --arste-top sposta in verticale;
 --arste-left sposta in orizzontale. --alias-size cambia la grandezza;
---alias-top-gap regola quanto alias sale sopra ARSTE. Il bordo sinistro
-di alias coincide automaticamente con quello di ARSTE.
+--alias-overlap regola quanto alias entra nel bordo superiore di ARSTE.
+Alias è ancorato ad ARSTE: spostare il titolo sposta anche alias.
 Su schermi stretti controlla anche i due valori ridefiniti nel blocco
 @media (max-width: 680px). Per le velocità di scroll cerca
 "Parallasse della home" in script.js: .06 per ASCII, .19 per alias,
@@ -74,6 +75,6 @@ Il sito non richiede build, framework o installazione.
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp. index.html richiama style.css?v=9 e
-script.js?v=9 per evitare la vecchia versione in cache. Dopo la pubblicazione
+antenne con 01.webp ... 14.webp. index.html richiama style.css?v=10 e
+script.js?v=10 per evitare la vecchia versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).

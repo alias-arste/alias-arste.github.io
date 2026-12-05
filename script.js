@@ -6,13 +6,13 @@
   tick(); setInterval(tick, 1000);
 })();
 
-/* In home: solo brevi copie RGB dietro ARSTE, senza canvas o inversione. */
+/* In home: rosso in alto, verde al centro, blu in basso, uno dopo l'altro. */
 (function () {
   const mark = document.querySelector('.arste-mark');
   if (!mark) return;
   function glitch() {
     mark.classList.add('burst');
-    window.setTimeout(() => mark.classList.remove('burst'), 1200);
+    window.setTimeout(() => mark.classList.remove('burst'), 900);
     window.setTimeout(glitch, 30_000);
   }
   window.setTimeout(glitch, 4_000);
