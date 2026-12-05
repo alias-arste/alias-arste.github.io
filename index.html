@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Major+Mono+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>il tuo nome</title>
+<meta name="description" content="Sito personale: lavori e ispirazioni.">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">~/il_tuo_nome</a>
+  <nav aria-label="Navigazione principale">
+    <a href="index.html" aria-current="page">home</a>
+    <a href="lavori.html" >lavori</a>
+    <a href="ispirazioni.html" >ispirazioni</a>
+  </nav>
+  <span class="clock" id="clock">--:--:--</span>
+</header>
+
+<main class="home">
+  <section class="hero">
+    <p class="hi">ciao, sono</p>
+    <!-- CAMBIA IL NOME: va scritto sia nel testo sia in data-text -->
+    <h1>
+      <span class="glitch name" data-text="nome">nome</span>
+      <span class="glitch name" data-text="cognome">cognome</span>
+    </h1>
+  </section>
+
+  <div class="grid-home">
+    <section class="win about">
+      <div class="win-bar"><span>chi_sono.txt</span><i><b></b><b></b></i></div>
+      <div class="win-body">
+        <!-- SCRIVI QUI QUALCOSA SU DI TE -->
+        <p>Scrivi qui la tua presentazione: chi sei, cosa fai, cosa ti piace.
+        Poche righe vanno benissimo.</p>
+        <p>Puoi aggiungere altri paragrafi copiando questo tag &lt;p&gt;.<span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </section>
+
+    <aside class="win cy status">
+      <div class="win-bar"><span>sistema</span><i><b></b><b></b></i></div>
+      <div class="win-body">
+        <ul>
+          <li><span>stato</span><span>online</span></li>
+          <li><span>luogo</span><span>la tua città</span></li>
+          <li><span>umore</span><span>glitchato</span></li>
+        </ul>
+        <p class="cat" aria-hidden="true">ฅ^•ﻌ•^ฅ</p>
+      </div>
+    </aside>
+
+    <a class="go win go-w" href="lavori.html">
+      <div class="win-bar"><span>lavori.exe</span><i><b></b><b></b></i></div>
+      <div class="win-body">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M1 3h5v1h1v1h8v9H1z"/><path d="M3 7h10v1H3zM3 9h10v1H3zM3 11h6v1H3z" fill="#06061a"/>
+        </svg>
+        <div><strong>lavori</strong><small>cosa ho fatto</small></div>
+      </div>
+    </a>
+
+    <a class="go win li go-i" href="ispirazioni.html">
+      <div class="win-bar"><span>ispirazioni.exe</span><i><b></b><b></b></i></div>
+      <div class="win-body">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6 1h4v1h1v1h1v4h-1v1h-1v2H6V9H5V8H4V3h1V2h1z"/><path d="M6 11h4v1H6zM7 13h2v1H7zM7 15h2v1H7z"/>
+        </svg>
+        <div><strong>ispirazioni</strong><small>cosa mi accende</small></div>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer><span>&copy; il tuo nome</span><span>fatto a mano, con un po' di rumore</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
