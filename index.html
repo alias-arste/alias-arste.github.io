@@ -1,106 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono&family=Michroma&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<title>il tuo nome</title>
-<meta name="description" content="Sito personale: lavori e ispirazioni.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2e3192">
+  <meta name="description" content="ARSTE — lavori, ispirazioni e segnali.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Mono&family=Michroma&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>ARSTE</title>
 </head>
-<body class="t-blue">
-<header class="top">
-  <div class="hud">
-    <span>25555555544426222335555555866669337777</span><br>
-    <span>// NODE_il_tuo_nome &middot; N77</span>
-    <span class="conn">- // connected to host -</span>
-    <pre>int sei_qui = 1;
-if (sei_qui) {
-    benvenuto();
-}</pre>
-  </div>
-  <nav aria-label="Navigazione principale">
-    <span class="clock" id="clock">--:--:--</span>
-    <a href="index.html" aria-current="page">home</a>
-    <a href="lavori.html" >lavori</a>
-    <a href="ispirazioni.html" >ispirazioni</a>
-    <svg class="smile" viewBox="0 0 30 18" fill="currentColor" aria-hidden="true"><path d="M0 0h30v4l-9 10h-3l-3 4-3-4H9L0 4z"/><rect x="7" y="4" width="3" height="4" fill="#2e3192"/><rect x="20" y="4" width="3" height="4" fill="#2e3192"/></svg>
-  </nav>
-</header>
-
-<main class="home">
-  <section class="hero">
-    <svg class="lines" aria-hidden="true"></svg>
-    <div class="box b1" data-lines="tl,tr" aria-hidden="true"><svg viewBox="0 0 20 40" fill="currentColor" aria-hidden="true"><rect x="9" y="0" width="1" height="6"/><rect x="11" y="1" width="1" height="5"/><ellipse cx="5" cy="9" rx="3" ry="2"/><ellipse cx="15" cy="9" rx="3" ry="2"/><rect x="9" y="6" width="2" height="34"/><rect x="5" y="15" width="10" height="3" rx="1"/><ellipse cx="14" cy="22" rx="2" ry="3"/><rect x="6" y="28" width="8" height="2"/></svg></div>
-    <div class="box b2" data-lines="bl,br,tr" aria-hidden="true"><svg viewBox="0 0 20 40" fill="currentColor" aria-hidden="true"><rect x="9" y="0" width="1" height="6"/><rect x="11" y="1" width="1" height="5"/><ellipse cx="5" cy="9" rx="3" ry="2"/><ellipse cx="15" cy="9" rx="3" ry="2"/><rect x="9" y="6" width="2" height="34"/><rect x="5" y="15" width="10" height="3" rx="1"/><ellipse cx="14" cy="22" rx="2" ry="3"/><rect x="6" y="28" width="8" height="2"/></svg></div>
-    <div class="box b3 dither" data-lines="tr,mr,br" aria-hidden="true"><span>il tuo<br>tag qui</span></div>
-
-    <p class="script hi">(alias)</p>
-    <!-- CAMBIA IL NOME: va scritto sia nel testo sia in data-text -->
-    <h1>
-      <span class="stretch" data-text="nome">ARSTE</span>
-    </h1>
-    <hr class="rule">
-    <div class="meta-row">
-      <span>nome cognome</span>
-      <span>tuousername.github.io</span>
-      <span>portfolio 2026</span>
-    </div>
-  </section>
-
-  <div class="grid-home">
-    <section class="win about">
-      <div class="bar"><i></i><i></i><i></i><span class="url">chi_sono.txt</span></div>
-      <div class="win-body">
-        <!-- SCRIVI QUI QUALCOSA SU DI TE -->
-        <p>Scrivi qui la tua presentazione: chi sei, cosa fai, cosa ti piace. Poche righe vanno benissimo.</p>
-        <p>Puoi aggiungere altri paragrafi copiando questo tag &lt;p&gt;.<span class="cursor" aria-hidden="true"></span></p>
+<body class="t-blue arste-home" id="top">
+  <div class="antenna-frame" aria-hidden="true"></div>
+  <main>
+    <section class="antenna-stage" aria-label="ARSTE">
+      <div class="antenna-sticky">
+        <!-- Le tue fotografie vanno in antenne/01.jpg ... antenne/13.jpg.
+             Se usi altre estensioni, cambiale nell'elenco di script.js. -->
+        <div class="antenna-photo" id="antenna-photo" role="img" aria-label="Anteprima di un'antenna"></div>
+        <div class="antenna-wash" aria-hidden="true"></div>
+        <div class="antenna-noise" aria-hidden="true"></div>
+        <p class="transmission" aria-label="Frasi in trasmissione"><span id="transmission-text">maybe we should both make real friends</span><span class="terminal-caret" aria-hidden="true"></span></p>
+        <h1 class="arste-mark">ARSTE</h1>
+        <div class="antenna-meta" aria-hidden="true"><span>ARSTE / SIGNAL 01</span><span id="antenna-count">01 / 13</span></div>
+        <span class="scroll-hint" aria-hidden="true">SCROLL TO ENTER <span>↓</span></span>
       </div>
+      <div class="blue-fade" aria-hidden="true"></div>
     </section>
 
-    <aside class="win dark status">
-      <div class="bar"><i></i><i></i><i></i><span class="url">sistema</span></div>
-      <div class="win-body">
-        <ul>
-          <li><span>stato</span><span>online</span></li>
-          <li><span>luogo</span><span>la tua città</span></li>
-          <li><span>umore</span><span>glitchato</span></li>
-        </ul>
-        <pre class="ascii" aria-hidden="true">  ____________________
-  \  .---.      .---.  /
-   \ |   |      |   | /
-    \'---'  \__/'---'/
-     \             /
-      \    ww     /
-       \         /
-        \       /
-         \     /
-          \___/</pre>
-        <p class="cat" aria-hidden="true">ฅ^•ﻌ•^ฅ</p>
+    <section class="arste-content" aria-label="Su di me e navigazione">
+      <div class="about-layout">
+        <div class="about-index" aria-hidden="true"><span>01</span><span>ABOUT<br>ME</span></div>
+        <section class="about-panel" aria-labelledby="about-title">
+          <div class="panel-line"><span>ARSTE</span><span>ABOUT.TXT</span></div>
+          <div class="about-copy">
+            <h2 id="about-title">su di me<span class="terminal-caret" aria-hidden="true"></span></h2>
+            <!-- Sostituisci questo testo con la tua presentazione. -->
+            <p>Scrivi qui qualcosa su di te, su quello che fai e su quello che ti interessa.</p>
+          </div>
+          <span class="panel-bottom" aria-hidden="true">END OF FILE _</span>
+        </section>
       </div>
-    </aside>
 
-    <a class="go go-w" href="lavori.html">
-      <div class="win">
-        <div class="bar"><i></i><i></i><i></i><span class="url">lavori.html</span></div>
-        <div class="thumb dither"><svg viewBox="0 0 20 40" fill="currentColor" aria-hidden="true"><rect x="9" y="0" width="1" height="6"/><rect x="11" y="1" width="1" height="5"/><ellipse cx="5" cy="9" rx="3" ry="2"/><ellipse cx="15" cy="9" rx="3" ry="2"/><rect x="9" y="6" width="2" height="34"/><rect x="5" y="15" width="10" height="3" rx="1"/><ellipse cx="14" cy="22" rx="2" ry="3"/><rect x="6" y="28" width="8" height="2"/></svg></div>
-        <div class="win-body"><strong>lavori</strong><small>cosa ho fatto</small></div>
-      </div>
-    </a>
-
-    <a class="go go-i" href="ispirazioni.html">
-      <div class="win">
-        <div class="bar"><i></i><i></i><i></i><span class="url">ispirazioni.html</span></div>
-        <div class="thumb dither"><svg viewBox="0 0 20 40" fill="currentColor" aria-hidden="true"><rect x="9" y="0" width="1" height="6"/><rect x="11" y="1" width="1" height="5"/><ellipse cx="5" cy="9" rx="3" ry="2"/><ellipse cx="15" cy="9" rx="3" ry="2"/><rect x="9" y="6" width="2" height="34"/><rect x="5" y="15" width="10" height="3" rx="1"/><ellipse cx="14" cy="22" rx="2" ry="3"/><rect x="6" y="28" width="8" height="2"/></svg></div>
-        <div class="win-body"><strong>ispirazioni</strong><small>cosa mi accende</small></div>
-      </div>
-    </a>
-  </div>
-</main>
-
-<footer><span>&copy; il tuo nome</span><span>fatto a mano, con un po' di rumore</span></footer>
-<script src="script.js"></script>
+      <nav class="arste-links" aria-label="Esplora ARSTE">
+        <span class="links-label">SELECT A DIRECTORY /</span>
+        <a href="lavori.html" data-type="i miei lavori"><span class="link-prefix" aria-hidden="true">&gt; 01 / </span><span class="type-target">i miei lavori</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+        <a href="ispirazioni.html" data-type="le mie ispirazioni"><span class="link-prefix" aria-hidden="true">&gt; 02 / </span><span class="type-target">le mie ispirazioni</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+      </nav>
+      <footer class="arste-footer"><span>© ARSTE</span><a href="#top">TORNA SU ↑</a></footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>

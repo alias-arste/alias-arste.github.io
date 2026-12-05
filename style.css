@@ -270,3 +270,135 @@ footer {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .toast.show { opacity: 1; }
 }
+
+/* ============================================================
+   ARSTE — nuova pagina iniziale. Le pagine interne mantengono il loro tema.
+   ============================================================ */
+body.arste-home { background: var(--blue); color: #fff; }
+body.arste-home::before { display: none; }
+body.arste-home #mosh { display: none; }
+.antenna-frame {
+  position: fixed; inset: clamp(9px, 1.65vw, 22px); z-index: 40;
+  border: clamp(2px, .34vw, 5px) solid #242885;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.3);
+  pointer-events: none;
+}
+.antenna-stage { height: 190svh; min-height: 1050px; position: relative; isolation: isolate; }
+.antenna-sticky { position: sticky; top: 0; height: 100svh; min-height: 530px; overflow: hidden; background: #5275a2; }
+.antenna-photo {
+  position: absolute; inset: 0;
+  background-image: url('anteprima.webp');
+  background-size: 345% 345%; background-position: 100% 100%; background-repeat: no-repeat;
+  background-color: #708ca7;
+  filter: contrast(1.13) saturate(.72);
+}
+.antenna-photo.has-photo { background-size: cover; background-position: center center; filter: none; }
+.antenna-wash {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(6,11,45,.58), rgba(15,26,71,.1) 59%, rgba(12,21,75,.22)),
+              linear-gradient(0deg, rgba(4,8,36,.48), transparent 32%, transparent 65%, rgba(4,8,36,.23));
+  pointer-events: none;
+}
+.antenna-noise {
+  position: absolute; inset: 0; opacity: .14; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,45,.34) 3px 4px);
+}
+.transmission {
+  position: absolute; z-index: 3;
+  top: clamp(35px, 5vw, 83px); left: clamp(35px, 5vw, 83px);
+  max-width: min(58ch, calc(100vw - 120px));
+  font: 400 clamp(.69rem, 1.04vw, .93rem)/1.5 var(--mono);
+  text-shadow: 0 1px 5px rgba(0,0,0,.7);
+  color: #fff; min-height: 1.5em;
+}
+.terminal-caret {
+  display: inline-block; vertical-align: -.2em; width: .56em; height: 1.1em;
+  margin-left: .14em; background: currentColor;
+  animation: arste-blink 1s steps(1) infinite;
+}
+@keyframes arste-blink { 50% { opacity: 0; } }
+.arste-mark {
+  position: absolute; top: 46%; left: 50%; z-index: 3;
+  width: max-content;
+  transform: translate(-50%, -50%) rotate(-7deg) scaleX(.79) scaleY(1.15);
+  color: #fff;
+  font: italic 500 clamp(6.5rem, 21vw, 25rem)/.87 var(--serif);
+  letter-spacing: -.083em; padding-right: .11em;
+  text-shadow: 2px 3px 0 rgba(22,25,114,.7), 0 0 35px rgba(13,17,81,.16);
+  user-select: none;
+}
+.antenna-meta, .scroll-hint {
+  position: absolute; z-index: 3; bottom: clamp(38px, 5vw, 74px);
+  font: .68rem/1.5 var(--mono); letter-spacing: .07em;
+  text-shadow: 0 1px 6px rgba(0,0,0,.7);
+}
+.antenna-meta { right: clamp(35px, 5vw, 83px); text-align: right; display: flex; flex-direction: column; }
+.scroll-hint { left: clamp(35px, 5vw, 83px); }
+.scroll-hint span { font-size: 1.3em; display: inline-block; margin-left: .7rem; }
+.blue-fade {
+  position: absolute; z-index: 4; left: 0; right: 0;
+  top: 70svh; bottom: -1px; pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgba(46,49,146,0) 0%, rgba(46,49,146,.12) 14%,
+    rgba(46,49,146,.72) 48%, #2e3192 83%, #2e3192 100%);
+}
+.arste-content {
+  position: relative; z-index: 5; min-height: 100svh;
+  padding: clamp(35px, 6vw, 90px) clamp(36px, 7vw, 120px) 25px;
+  background: #2e3192;
+}
+.about-layout { max-width: 1200px; display: grid; grid-template-columns: minmax(78px, 14%) minmax(0, 1fr); gap: clamp(11px, 2vw, 32px); }
+.about-index, .about-panel { border: 1px dotted rgba(255,255,255,.92); }
+.about-index {
+  min-height: 335px; padding: 18px 13px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font: clamp(.62rem, 1.1vw, .83rem)/1.6 var(--mono); letter-spacing: .08em;
+}
+.about-index span:last-child { writing-mode: vertical-rl; transform: rotate(180deg); align-self: flex-start; }
+.about-panel {
+  min-height: 335px; padding: clamp(17px, 2.4vw, 33px);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.panel-line { display: flex; justify-content: space-between; gap: 1rem; font: .7rem/1.2 var(--mono); letter-spacing: .08em; }
+.about-copy { max-width: 54ch; padding: clamp(35px, 5vw, 70px) 0; }
+.about-copy h2 { font: italic 500 clamp(2.6rem, 6vw, 5.5rem)/1 var(--serif); letter-spacing: -.04em; margin-bottom: 1.3rem; }
+.about-copy h2 .terminal-caret { width: .14em; height: .6em; margin-left: .15em; }
+.about-copy p { font: 400 clamp(.86rem, 1.18vw, 1.03rem)/1.7 var(--mono); }
+.panel-bottom { font: .65rem/1.2 var(--mono); opacity: .76; }
+.arste-links { margin: clamp(85px, 14vw, 200px) 0 clamp(80px, 12vw, 170px) auto; max-width: 900px; display: flex; flex-direction: column; }
+.links-label { font: .68rem/1.3 var(--mono); letter-spacing: .1em; margin-bottom: 28px; }
+.arste-links a {
+  display: flex; align-items: baseline; gap: .3em;
+  padding: clamp(15px, 2.6vw, 32px) 0;
+  border-top: 1px dotted rgba(255,255,255,.75);
+  color: #fff; text-decoration: none;
+  font: 400 clamp(1.4rem, 4.4vw, 4.3rem)/1.05 var(--mono);
+  letter-spacing: -.06em; transition: padding-left .22s ease, color .22s ease;
+}
+.arste-links a:last-child { border-bottom: 1px dotted rgba(255,255,255,.75); }
+.arste-links a:hover { padding-left: .32em; color: #d8d9ff; }
+.arste-links .link-prefix { font-size: .32em; letter-spacing: 0; white-space: nowrap; }
+.arste-links .type-target { min-width: 1px; }
+.arste-links .link-arrow { font-size: .6em; margin-left: auto; }
+.arste-links a.is-typing .type-target::after { content: '▌'; animation: arste-blink .7s steps(1) infinite; }
+.arste-footer { padding: 24px 0; border-top: 1px solid rgba(255,255,255,.35); display: flex; justify-content: space-between; gap: 1rem; font: .67rem var(--mono); }
+.arste-footer a { text-decoration: none; }
+.arste-footer a:hover { text-decoration: underline; }
+@media (max-width: 680px) {
+  .antenna-stage { min-height: 850px; }
+  .antenna-sticky { min-height: 430px; }
+  .antenna-photo { background-size: 470% 470%; }
+  .antenna-photo.has-photo { background-size: cover; }
+  .arste-mark { font-size: clamp(5.5rem, 28vw, 12rem); top: 48%; }
+  .transmission { max-width: calc(100vw - 76px); }
+  .antenna-meta { bottom: 76px; }
+  .about-layout { grid-template-columns: 63px minmax(0,1fr); }
+  .about-index, .about-panel { min-height: 310px; }
+  .about-index { padding: 12px 8px; }
+  .about-panel { padding: 16px; }
+  .arste-links a { font-size: clamp(1.25rem, 5.2vw, 2.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arste-links a { transition: none; }
+  .arste-links a.is-typing .type-target::after { animation: none; }
+}

@@ -42,6 +42,7 @@
 
 /* glitch a blocchi di pixel (stile datamosh) */
 (function () {
+  if (document.body.classList.contains("arste-home")) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = document.createElement("canvas");
   cv.id = "mosh"; document.body.appendChild(cv);
@@ -99,4 +100,110 @@
       setTimeout(() => card.classList.remove("shake"), 450);
     });
   });
+})();
+
+/* Home ARSTE: 16 fotogrammi da 100 ms, il 17° resta per 60 secondi.
+   La ripartenza include la foto in pausa come primo fotogramma. */
+(function () {
+  const photo = document.getElementById('antenna-photo');
+  if (!photo) return;
+  const count = document.getElementById('antenna-count');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Inserisci le tue 13 immagini in antenne/01.jpg ... antenne/13.jpg.
+  // Se hanno altre estensioni, modifica i singoli nomi qui sotto.
+  const sources = Array.from({ length: 13 }, (_, n) => `antenne/${String(n + 1).padStart(2, '0')}.jpg`);
+  const ready = Array(sources.length).fill(false);
+  let current = 0;
+  const show = () => {
+    count.textContent = `${String(current + 1).padStart(2, '0')} / ${sources.length}`;
+    if (ready[current]) {
+      photo.style.backgroundImage = `url("${sources[current]}")`;
+      photo.classList.add('has-photo');
+      photo.setAttribute('aria-label', `Fotografia di un'antenna, ${current + 1} di ${sources.length}`);
+    } else {
+      photo.style.backgroundImage = '';
+      photo.classList.remove('has-photo');
+      photo.setAttribute('aria-label', 'Anteprima di un’antenna; le fotografie saranno aggiunte in seguito');
+    }
+  };
+  sources.forEach((source, index) => {
+    const image = new Image();
+    image.onload = () => { ready[index] = true; if (index === current) show(); };
+    image.src = source;
+  });
+  show();
+  if (reduced) return;
+
+  function burst() {
+    let displayed = 1; // La foto corrente è il primo dei sedici fotogrammi rapidi.
+    function next() {
+      current = (current + 1) % sources.length;
+      show();
+      if (displayed < 16) {
+        displayed += 1;
+        window.setTimeout(next, 100);
+      } else {
+        window.setTimeout(burst, 60_000);
+      }
+    }
+    window.setTimeout(next, 100);
+  }
+  burst();
+})();
+
+/* Le frasi si digitano e si cancellano a intervalli di dieci secondi. */
+(function () {
+  const el = document.getElementById('transmission-text');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const phrases = [
+    'maybe we should both make real friends',
+    'heaven has forsaken the masturbator'
+  ];
+  let index = 0;
+  const typeDelay = 43;
+  const eraseDelay = 34;
+  function type(text, position = 0) {
+    el.textContent = text.slice(0, position);
+    if (position < text.length) window.setTimeout(() => type(text, position + 1), typeDelay);
+  }
+  function erase(text, position = text.length) {
+    el.textContent = text.slice(0, position);
+    if (position > 0) window.setTimeout(() => erase(text, position - 1), eraseDelay);
+    else { index = (index + 1) % phrases.length; type(phrases[index]); schedule(); }
+  }
+  function schedule() {
+    const text = phrases[index];
+    window.setTimeout(() => erase(text), 10_000 - text.length * eraseDelay);
+  }
+  el.textContent = '';
+  type(phrases[0]);
+  schedule();
+})();
+
+/* Le due directory compaiono digitandosi quando entrano nello schermo. */
+(function () {
+  const links = Array.from(document.querySelectorAll('.arste-links a[data-type]'));
+  if (!links.length || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const link = entry.target;
+      observer.unobserve(link);
+      const target = link.querySelector('.type-target');
+      const label = link.dataset.type;
+      let position = 0;
+      target.textContent = '';
+      link.classList.add('is-typing');
+      function tick() {
+        position += 1;
+        target.textContent = label.slice(0, position);
+        if (position < label.length) window.setTimeout(tick, 65);
+        else link.classList.remove('is-typing');
+      }
+      window.setTimeout(tick, link === links[0] ? 100 : 400);
+    });
+  }, { threshold: .35 });
+  links.forEach((link) => observer.observe(link));
 })();
