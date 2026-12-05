@@ -23,10 +23,13 @@ Foto, frasi e glitch funzionano anche se il browser segnala la preferenza
 di sistema per la riduzione del movimento.
 
 MODIFICHE VISIVE
-Il titolo ARSTE è più in basso e non è ruotato. Sopra c'è la scritta
-corsiva «(alias)». ARSTE glitcha dopo 4 secondi, poi ogni 30 secondi,
-con gli stessi blocchi di colore della versione iniziale.
-Il gradiente parte sotto la prima schermata e sale durante lo scroll.
+Il titolo ARSTE è dritto, in tondo, più in basso e a sinistra. «(alias)»
+tocca il titolo da sopra, è dritto ed è parzialmente fuori dallo schermo.
+ARSTE glitcha dopo 4 secondi e poi ogni 30 secondi usando soltanto
+inversione dei colori e copie RGB dietro il testo (senza blocchi canvas).
+Sulla destra è inserita la figura ASCII del file Markdown ricevuto.
+Il gradiente parte sotto la prima schermata e diventa pienamente opaco
+prima che il titolo smetta di rimanere fermo durante lo scroll.
 La cornice della home è stata eliminata.
 In alto a destra appare l'orario locale; le frasi a sinistra usano
 Michroma, lo stesso carattere dei numeri in alto a sinistra nella
@@ -34,7 +37,7 @@ versione precedente.
 
 PERSONALIZZAZIONE
 Il testo di presentazione è in index.html. Le due frasi sono nell'elenco
-«phrases» di script.js. Il titolo usa Bodoni Moda corsivo come approssimazione
+«phrases» di script.js. Il titolo usa Bodoni Moda in tondo come approssimazione
 del riferimento: per avere il carattere esatto occorre il relativo font.
 
 Il sito non richiede build, framework o installazione.
@@ -42,6 +45,6 @@ Il sito non richiede build, framework o installazione.
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp. index.html richiama style.css?v=4 e
-script.js?v=4 per evitare la vecchia versione in cache. Dopo la pubblicazione
+antenne con 01.webp ... 14.webp. index.html richiama style.css?v=5 e
+script.js?v=5 per evitare la vecchia versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).

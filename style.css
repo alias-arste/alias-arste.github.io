@@ -277,7 +277,7 @@ footer {
 body.arste-home { background: var(--blue); color: #fff; }
 body.arste-home::before { display: none; }
 .antenna-stage { height: 220svh; min-height: 1050px; position: relative; isolation: isolate; }
-.antenna-sticky { position: sticky; top: 0; height: 100svh; min-height: 530px; overflow: hidden; background: #5275a2; }
+.antenna-sticky { --arste-left: clamp(34px, 7vw, 110px); position: sticky; top: 0; height: 100svh; min-height: 530px; overflow: hidden; background: #5275a2; }
 .antenna-photo {
   position: absolute; inset: 0;
   background-image: url('antenne/01.webp');
@@ -313,8 +313,9 @@ body.arste-home::before { display: none; }
   font: .78rem/1.5 var(--mono);
 }
 .arste-alias {
-  position: absolute; z-index: 3; top: 35%; left: 50%;
-  transform: translateX(-50%) rotate(-6deg);
+  position: absolute; z-index: 3;
+  top: calc(76% - clamp(5.5rem, 14vw, 15rem));
+  left: calc(var(--arste-left) - clamp(60px, 10vw, 140px));
   color: #fff; white-space: nowrap;
   font-size: clamp(2.5rem, 5vw, 5rem);
   text-shadow: 0 1px 12px rgba(10,12,50,.6);
@@ -326,31 +327,38 @@ body.arste-home::before { display: none; }
 }
 @keyframes arste-blink { 50% { opacity: 0; } }
 .arste-mark {
-  position: absolute; top: 57%; left: 50%; z-index: 3;
-  width: max-content;
-  transform: translate(-50%, -50%) rotate(0deg) scaleX(.79) scaleY(1.15);
+  position: absolute; top: 76%; left: var(--arste-left); z-index: 3;
+  width: max-content; isolation: isolate;
+  transform-origin: left center;
+  transform: translateY(-50%) scaleX(.79) scaleY(1.15);
   color: #fff;
-  font: italic 500 clamp(6.5rem, 21vw, 25rem)/.87 var(--serif);
+  font: normal 500 clamp(6.5rem, 21vw, 25rem)/.87 var(--serif);
   letter-spacing: -.083em; padding-right: .11em;
   text-shadow: 2px 3px 0 rgba(22,25,114,.7), 0 0 35px rgba(13,17,81,.16);
   user-select: none;
 }
 .arste-mark::before, .arste-mark::after {
-  content: attr(data-text); position: absolute; inset: 0;
-  pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  content: attr(data-text); position: absolute; inset: 0; z-index: -1;
+  pointer-events: none; opacity: 0;
 }
-.arste-mark.burst::before { color: #00ff5a; animation: gl-a .35s steps(1) 2; }
-.arste-mark.burst::after { color: #ff3b30; animation: gl-b .35s steps(1) 2; }
-.arste-mark.burst { animation: arste-jitter .7s steps(1) 1; }
-@keyframes arste-jitter {
-  0%, 100% { filter: none; }
-  17% { filter: drop-shadow(-8px 1px #ff3b30) drop-shadow(7px -1px #1d5bff); }
-  38% { filter: drop-shadow(6px 0 #00ff5a) drop-shadow(-6px 0 #1d5bff); }
-  64% { filter: invert(1); }
-  82% { filter: drop-shadow(-4px 1px #ff3b30) drop-shadow(6px -1px #00ff5a); }
+.arste-mark.burst::before { color: #00ff5a; animation: gl-a .72s steps(1) 1; }
+.arste-mark.burst::after { color: #ff3b30; animation: gl-b .72s steps(1) 1; }
+.arste-mark.burst { animation: arste-invert .72s steps(1) 1; }
+@keyframes arste-invert {
+  0%, 25%, 60%, 100% { filter: none; }
+  26%, 43% { filter: invert(1); }
+  61%, 83% { filter: invert(1); }
+}
+.antenna-ascii {
+  position: absolute; top: 5%; right: clamp(-25px, 1vw, 24px);
+  z-index: 2; width: max-content; margin: 0;
+  color: #fff; white-space: pre; font-family: var(--mono);
+  font-size: clamp(2px, .30vh, 3.2px); line-height: 1;
+  letter-spacing: 0; text-shadow: 0 0 5px rgba(255,255,255,.25);
+  pointer-events: none; user-select: none;
 }
 .antenna-meta, .scroll-hint {
-  position: absolute; z-index: 3; bottom: clamp(38px, 5vw, 74px);
+  position: absolute; z-index: 3; bottom: clamp(20px, 3vw, 40px);
   font: .68rem/1.5 var(--mono); letter-spacing: .07em;
   text-shadow: 0 1px 6px rgba(0,0,0,.7);
 }
@@ -362,7 +370,7 @@ body.arste-home::before { display: none; }
   top: 100svh; bottom: -1px; pointer-events: none;
   background: linear-gradient(to bottom,
     rgba(46,49,146,0) 0%, rgba(46,49,146,.12) 14%,
-    rgba(46,49,146,.72) 48%, #2e3192 83%, #2e3192 100%);
+    rgba(46,49,146,.72) 48%, #2e3192 75%, #2e3192 100%);
 }
 .arste-content {
   position: relative; z-index: 5; min-height: 100svh;
@@ -411,10 +419,11 @@ body.arste-home::before { display: none; }
   .antenna-sticky { min-height: 430px; }
   .antenna-photo { background-size: cover; }
   .antenna-photo.has-photo { background-size: cover; }
-  .arste-mark { font-size: clamp(5.5rem, 28vw, 12rem); top: 57%; }
+  .arste-mark { font-size: clamp(5.5rem, 28vw, 12rem); top: 76%; }
   .transmission { top: 83px; max-width: calc(100vw - 76px); }
-  .arste-alias { top: 38%; }
-  .antenna-meta { bottom: 76px; }
+  .arste-alias { top: calc(76% - 5.5rem); }
+  .antenna-ascii { font-size: clamp(1.7px, .25vh, 2.4px); top: 10%; right: -15px; }
+  .antenna-meta { bottom: 30px; }
   .about-layout { grid-template-columns: 63px minmax(0,1fr); }
   .about-index, .about-panel { min-height: 310px; }
   .about-index { padding: 12px 8px; }
@@ -425,7 +434,7 @@ body.arste-home::before { display: none; }
   .arste-links a { transition: none; }
   .arste-links a.is-typing .type-target::after { animation: none; }
   /* Il proprietario del sito richiede esplicitamente questo glitch. */
-  .arste-mark.burst { animation: arste-jitter .7s steps(1) 1 !important; }
-  .arste-mark.burst::before { animation: gl-a .35s steps(1) 2 !important; }
-  .arste-mark.burst::after { animation: gl-b .35s steps(1) 2 !important; }
+  .arste-mark.burst { animation: arste-invert .72s steps(1) 1 !important; }
+  .arste-mark.burst::before { animation: gl-a .72s steps(1) 1 !important; }
+  .arste-mark.burst::after { animation: gl-b .72s steps(1) 1 !important; }
 }
