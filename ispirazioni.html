@@ -5,88 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Major+Mono+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono&family=Michroma&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <title>ispirazioni — il tuo nome</title>
 </head>
-<body>
+<body class="t-black">
 <header class="top">
-  <a class="brand" href="index.html">~/il_tuo_nome</a>
+  <div class="hud">
+    <span>25555555544426222335555555866669337777</span><br>
+    <span>// NODE_il_tuo_nome &middot; N77</span>
+    <span class="conn">- // connected to host -</span>
+    <pre>int sei_qui = 1;
+if (sei_qui) {
+    benvenuto();
+}</pre>
+  </div>
   <nav aria-label="Navigazione principale">
+    <span class="clock" id="clock">--:--:--</span>
     <a href="index.html" >home</a>
     <a href="lavori.html" >lavori</a>
     <a href="ispirazioni.html" aria-current="page">ispirazioni</a>
+    <svg class="smile" viewBox="0 0 30 18" fill="currentColor" aria-hidden="true"><path d="M0 0h30v4l-9 10h-3l-3 4-3-4H9L0 4z"/><rect x="7" y="4" width="3" height="4" fill="#2e3192"/><rect x="20" y="4" width="3" height="4" fill="#2e3192"/></svg>
   </nav>
-  <span class="clock" id="clock">--:--:--</span>
 </header>
 
 <main class="page">
-  <h1><span class="glitch page-title" data-text="ispirazioni">ispirazioni</span></h1>
-  <p class="page-intro">Musica, immagini e persone che mi hanno influenzato. Copia un blocco per aggiungerne altri.</p>
+  <div class="page-head">
+    <h1><span class="stretch" data-text="ispirazioni">ispirazioni</span></h1>
+    <span class="script">cosa mi accende</span>
+    <p class="page-intro">Musica, immagini e persone che mi hanno influenzato. Copia un blocco per aggiungerne altri.</p>
+  </div>
 
   <div class="insp">
-
     <article class="win">
-      <div class="win-bar"><span>musica.mp3</span><i><b></b><b></b></i></div>
+      <div class="bar"><i></i><i></i><i></i><span class="url">musica.mp3</span></div>
       <div class="win-body">
         <h2>Ninajirachi — I Love My Computer</h2>
-        <p class="by">visual: Aria Zarzycki e altri artisti</p>
-        <p>L'album e il video che hanno dato l'estetica a questo sito: computer, glitch, caos digitale.</p>
-        <span class="tag">musica</span>
-        <a class="ext" href="https://www.youtube.com/watch?v=RKybAhTw8iE" target="_blank" rel="noopener">guarda il video</a>
+        <p class="by">VISUAL: ARIA ZARZYCKI E ALTRI</p>
+        <p>L'album e il video che hanno dato l'estetica a questo sito: computer, torri radio, glitch, caos digitale.</p>
+        <span class="tag">musica</span><a class="ext" href="https://www.youtube.com/watch?v=RKybAhTw8iE" target="_blank" rel="noopener">guarda il video</a>
       </div>
     </article>
-
-    <article class="win cy">
-      <div class="win-bar"><span>immagine.png</span><i><b></b><b></b></i></div>
+    <article class="win">
+      <div class="bar"><i></i><i></i><i></i><span class="url">immagine.png</span></div>
       <div class="win-body">
         <h2>Titolo ispirazione</h2>
-        <p class="by">autore</p>
+        <p class="by">AUTORE</p>
         <p>Perché ti ha colpito, in due righe.</p>
         <span class="tag">arte</span>
       </div>
     </article>
-
-    <article class="win li">
-      <div class="win-bar"><span>libro.pdf</span><i><b></b><b></b></i></div>
+    <article class="win">
+      <div class="bar"><i></i><i></i><i></i><span class="url">libro.pdf</span></div>
       <div class="win-body">
         <h2>Titolo ispirazione</h2>
-        <p class="by">autore</p>
+        <p class="by">AUTORE</p>
         <p>Cosa ti ha lasciato.</p>
         <span class="tag">lettura</span>
       </div>
     </article>
-
     <article class="win">
-      <div class="win-bar"><span>film.avi</span><i><b></b><b></b></i></div>
+      <div class="bar"><i></i><i></i><i></i><span class="url">film.avi</span></div>
       <div class="win-body">
         <h2>Titolo ispirazione</h2>
-        <p class="by">autore</p>
+        <p class="by">AUTORE</p>
         <p>Una scena, un'atmosfera, un'idea che ti è rimasta.</p>
         <span class="tag">cinema</span>
       </div>
     </article>
-
-    <article class="win cy">
-      <div class="win-bar"><span>persona.jpg</span><i><b></b><b></b></i></div>
+    <article class="win">
+      <div class="bar"><i></i><i></i><i></i><span class="url">persona.jpg</span></div>
       <div class="win-body">
         <h2>Nome di qualcuno</h2>
-        <p class="by">cosa fa</p>
+        <p class="by">COSA FA</p>
         <p>Perché la/lo ammiri.</p>
         <span class="tag">persone</span>
       </div>
     </article>
-
-    <article class="win li">
-      <div class="win-bar"><span>altro.txt</span><i><b></b><b></b></i></div>
+    <article class="win">
+      <div class="bar"><i></i><i></i><i></i><span class="url">altro.txt</span></div>
       <div class="win-body">
         <h2>Qualsiasi cosa</h2>
-        <p class="by">fonte</p>
+        <p class="by">FONTE</p>
         <p>Un sito, un gioco, un oggetto, un posto.</p>
         <span class="tag">varie</span>
       </div>
     </article>
-
   </div>
 </main>
 

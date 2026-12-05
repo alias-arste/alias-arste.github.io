@@ -1,0 +1,102 @@
+/* orologio */
+(function () {
+  const el = document.getElementById("clock");
+  if (!el) return;
+  const tick = () => { el.textContent = new Date().toLocaleTimeString("it-IT"); };
+  tick(); setInterval(tick, 1000);
+})();
+
+/* linee sottili che collegano i riquadri al titolo (home) */
+(function () {
+  const hero = document.querySelector(".hero");
+  const svg = hero && hero.querySelector(".lines");
+  if (!svg) return;
+  const NS = "http://www.w3.org/2000/svg";
+  function draw() {
+    svg.innerHTML = "";
+    if (window.innerWidth <= 820) return;
+    const h = hero.getBoundingClientRect();
+    const parts = hero.querySelectorAll("h1 .stretch");
+    let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+    parts.forEach((p) => {
+      const q = p.getBoundingClientRect();
+      l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom);
+    });
+    const pts = { tl: [l, t], tr: [r, t], br: [r, b - 8], bl: [l, b - 8], mr: [r, (t + b) / 2] };
+    hero.querySelectorAll("[data-lines]").forEach((box) => {
+      const q = box.getBoundingClientRect();
+      const cx = q.left + q.width / 2, cy = q.top + q.height / 2;
+      box.dataset.lines.split(",").forEach((a) => {
+        const p = pts[a.trim()]; if (!p) return;
+        const ln = document.createElementNS(NS, "line");
+        ln.setAttribute("x1", cx - h.left); ln.setAttribute("y1", cy - h.top);
+        ln.setAttribute("x2", p[0] - h.left); ln.setAttribute("y2", p[1] - h.top);
+        svg.appendChild(ln);
+      });
+    });
+  }
+  window.addEventListener("load", draw);
+  window.addEventListener("resize", draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+
+/* glitch a blocchi di pixel (stile datamosh) */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.createElement("canvas");
+  cv.id = "mosh"; document.body.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
+  fit(); addEventListener("resize", fit);
+  const pal = ["#ff3b30", "#ff8a1f", "#1d5bff", "#00e1ff", "#00ff5a", "#ffffff", "#0a0a2e"];
+
+  function burst(cx, cy, spread) {
+    let frames = 6;
+    const run = () => {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      if (frames-- <= 0) return;
+      for (let i = 0; i < 40; i++) {
+        const w = 6 + Math.random() * 46, h = 4 + Math.random() * 24;
+        ctx.fillStyle = pal[Math.floor(Math.random() * pal.length)];
+        ctx.fillRect(cx + (Math.random() - .5) * spread, cy + (Math.random() - .5) * spread * .5, w, h);
+      }
+      setTimeout(run, 55);
+    };
+    run();
+  }
+  const titles = document.querySelectorAll(".stretch");
+  function auto() {
+    if (titles.length) {
+      const t = titles[Math.floor(Math.random() * titles.length)];
+      const q = t.getBoundingClientRect();
+      if (q.bottom > 0 && q.top < innerHeight) {
+        t.classList.add("burst"); setTimeout(() => t.classList.remove("burst"), 320);
+        burst(q.left + q.width / 2, q.top + q.height / 2, Math.max(120, q.width * .8));
+      }
+    }
+    setTimeout(auto, 4000 + Math.random() * 5000);
+  }
+  setTimeout(auto, 1800);
+  document.querySelectorAll(".go, .work").forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      const q = el.getBoundingClientRect();
+      burst(q.left + q.width / 2, q.top + q.height / 2, q.width * .7);
+    });
+  });
+})();
+
+/* lavori bloccati: messaggio temporaneo */
+(function () {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  let timer;
+  document.querySelectorAll(".work.locked").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      e.preventDefault();
+      toast.classList.remove("show"); void toast.offsetWidth; toast.classList.add("show");
+      clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("show"), 2800);
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      setTimeout(() => card.classList.remove("shake"), 450);
+    });
+  });
+})();

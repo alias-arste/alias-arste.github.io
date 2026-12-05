@@ -5,24 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Major+Mono+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono&family=Michroma&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <title>lavori — il tuo nome</title>
 </head>
-<body>
+<body class="t-grey">
 <header class="top">
-  <a class="brand" href="index.html">~/il_tuo_nome</a>
+  <div class="hud">
+    <span>25555555544426222335555555866669337777</span><br>
+    <span>// NODE_il_tuo_nome &middot; N77</span>
+    <span class="conn">- // connected to host -</span>
+    <pre>int sei_qui = 1;
+if (sei_qui) {
+    benvenuto();
+}</pre>
+  </div>
   <nav aria-label="Navigazione principale">
+    <span class="clock" id="clock">--:--:--</span>
     <a href="index.html" >home</a>
     <a href="lavori.html" aria-current="page">lavori</a>
     <a href="ispirazioni.html" >ispirazioni</a>
+    <svg class="smile" viewBox="0 0 30 18" fill="currentColor" aria-hidden="true"><path d="M0 0h30v4l-9 10h-3l-3 4-3-4H9L0 4z"/><rect x="7" y="4" width="3" height="4" fill="#2e3192"/><rect x="20" y="4" width="3" height="4" fill="#2e3192"/></svg>
   </nav>
-  <span class="clock" id="clock">--:--:--</span>
 </header>
 
 <main class="page">
-  <h1><span class="glitch page-title" data-text="lavori">lavori</span></h1>
-  <p class="page-intro">Una selezione di cose che ho fatto. Quelle col lucchetto sono ancora in dubbio.</p>
+  <div class="page-head">
+    <h1><span class="stretch" data-text="lavori">lavori</span></h1>
+    <span class="script">una selezione</span>
+    <p class="page-intro">Cose che ho fatto. Quelle col lucchetto sono ancora in dubbio.</p>
+  </div>
 
   <!--
     COME AGGIUNGERE UN LAVORO
@@ -36,23 +48,23 @@
 
     <a class="work" href="#">
       <article class="win">
-        <div class="win-bar"><span>progetto_01</span><i><b></b><b></b></i></div>
+        <div class="bar"><i></i><i></i><i></i><span class="url">progetto_01</span></div>
         <div class="thumb dither"></div>
         <div class="meta"><h2>Titolo del lavoro</h2><p>Una riga su cosa è e come l'hai fatto.</p></div>
       </article>
     </a>
 
     <button class="work locked" type="button" aria-label="Lavoro bloccato, clicca per scoprire perché">
-      <article class="win cy">
-        <div class="win-bar"><span>progetto_02</span><i><b></b><b></b></i></div>
-        <div class="thumb dither"><svg class="lock" viewBox="0 0 12 14" fill="currentColor" role="img" aria-label="Lavoro bloccato"><rect x="3" y="0" width="6" height="2"/><rect x="2" y="2" width="2" height="4"/><rect x="8" y="2" width="2" height="4"/><rect x="1" y="6" width="10" height="8"/><rect x="5" y="9" width="2" height="3" fill="#06061a"/></svg></div>
+      <article class="win">
+        <div class="bar"><i></i><i></i><i></i><span class="url">progetto_02</span></div>
+        <div class="thumb dither"><svg class="lock" viewBox="0 0 12 14" fill="currentColor" role="img" aria-label="Lavoro bloccato"><rect x="3" y="0" width="6" height="2"/><rect x="2" y="2" width="2" height="4"/><rect x="8" y="2" width="2" height="4"/><rect x="1" y="6" width="10" height="8"/><rect x="5" y="9" width="2" height="3" fill="#2e3192"/></svg></div>
         <div class="meta"><h2>Lavoro segreto</h2><p>Non so ancora se pubblicarlo.</p></div>
       </article>
     </button>
 
     <a class="work" href="#">
-      <article class="win li">
-        <div class="win-bar"><span>progetto_03</span><i><b></b><b></b></i></div>
+      <article class="win">
+        <div class="bar"><i></i><i></i><i></i><span class="url">progetto_03</span></div>
         <div class="thumb dither"></div>
         <div class="meta"><h2>Un altro lavoro</h2><p>Breve descrizione.</p></div>
       </article>
@@ -60,8 +72,8 @@
 
     <button class="work locked" type="button" aria-label="Lavoro bloccato, clicca per scoprire perché">
       <article class="win">
-        <div class="win-bar"><span>progetto_04</span><i><b></b><b></b></i></div>
-        <div class="thumb dither"><svg class="lock" viewBox="0 0 12 14" fill="currentColor" role="img" aria-label="Lavoro bloccato"><rect x="3" y="0" width="6" height="2"/><rect x="2" y="2" width="2" height="4"/><rect x="8" y="2" width="2" height="4"/><rect x="1" y="6" width="10" height="8"/><rect x="5" y="9" width="2" height="3" fill="#06061a"/></svg></div>
+        <div class="bar"><i></i><i></i><i></i><span class="url">progetto_04</span></div>
+        <div class="thumb dither"><svg class="lock" viewBox="0 0 12 14" fill="currentColor" role="img" aria-label="Lavoro bloccato"><rect x="3" y="0" width="6" height="2"/><rect x="2" y="2" width="2" height="4"/><rect x="8" y="2" width="2" height="4"/><rect x="1" y="6" width="10" height="8"/><rect x="5" y="9" width="2" height="3" fill="#2e3192"/></svg></div>
         <div class="meta"><h2>Work in progress</h2><p>Forse un giorno.</p></div>
       </article>
     </button>
@@ -69,7 +81,10 @@
   </div>
 </main>
 
-<div class="toast" id="toast" role="status" aria-live="polite">sono timido e non voglio condividere</div>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="bar"><i></i><i></i><i></i><span class="url">avviso.exe</span></div>
+  <div class="msg">sono timido e non voglio condividere</div>
+</div>
 
 <footer><span>&copy; il tuo nome</span><a href="index.html">torna alla home</a></footer>
 <script src="script.js"></script>
