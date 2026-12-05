@@ -276,10 +276,6 @@ footer {
    ============================================================ */
 body.arste-home { background: var(--blue); color: #fff; }
 body.arste-home::before { display: none; }
-.antenna-frame {
-  position: fixed; inset: 10px; z-index: 40;
-  border: 1px solid #fff; pointer-events: none;
-}
 .antenna-stage { height: 220svh; min-height: 1050px; position: relative; isolation: isolate; }
 .antenna-sticky { position: sticky; top: 0; height: 100svh; min-height: 530px; overflow: hidden; background: #5275a2; }
 .antenna-photo {
@@ -304,8 +300,9 @@ body.arste-home::before { display: none; }
   position: absolute; z-index: 3;
   top: clamp(35px, 5vw, 83px); left: clamp(35px, 5vw, 83px);
   max-width: min(58ch, calc(100vw - 210px));
-  font: 400 clamp(.58rem, .75vw, .7rem)/1.7 var(--wide);
-  letter-spacing: .04em;
+  /* Gli stessi parametri dei numeri nell'angolo del vecchio header (.hud). */
+  font-family: var(--wide); font-size: .62rem;
+  font-weight: 400; line-height: 1.7; letter-spacing: .04em;
   text-shadow: 0 1px 5px rgba(0,0,0,.7);
   color: #fff; min-height: 1.5em;
 }
@@ -427,4 +424,8 @@ body.arste-home::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .arste-links a { transition: none; }
   .arste-links a.is-typing .type-target::after { animation: none; }
+  /* Il proprietario del sito richiede esplicitamente questo glitch. */
+  .arste-mark.burst { animation: arste-jitter .7s steps(1) 1 !important; }
+  .arste-mark.burst::before { animation: gl-a .35s steps(1) 2 !important; }
+  .arste-mark.burst::after { animation: gl-b .35s steps(1) 2 !important; }
 }

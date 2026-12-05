@@ -42,16 +42,18 @@
 
 /* glitch a blocchi di pixel (stile datamosh) */
 (function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const isHome = document.body.classList.contains("arste-home");
+  if (!isHome && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = document.createElement("canvas");
-  cv.id = "mosh"; document.body.appendChild(cv);
+  cv.id = "mosh";
   const ctx = cv.getContext("2d");
+  if (ctx) document.body.appendChild(cv);
   const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
-  fit(); addEventListener("resize", fit);
+  if (ctx) { fit(); addEventListener("resize", fit); }
   const pal = ["#ff3b30", "#ff8a1f", "#1d5bff", "#00e1ff", "#00ff5a", "#ffffff", "#0a0a2e"];
 
   function burst(cx, cy, spread) {
+    if (!ctx) return;
     let frames = 6;
     const run = () => {
       ctx.clearRect(0, 0, cv.width, cv.height);
@@ -108,7 +110,6 @@
   const photo = document.getElementById('antenna-photo');
   if (!photo) return;
   const count = document.getElementById('antenna-count');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Le 14 fotografie fornite sono in antenne/01.webp ... antenne/14.webp.
   const sources = Array.from({ length: 14 }, (_, n) => `antenne/${String(n + 1).padStart(2, '0')}.webp`);
@@ -126,7 +127,6 @@
     image.src = source;
   });
   show();
-  if (reduced) return;
 
   function burst() {
     let displayed = 1; // La foto corrente è il primo dei 24 fotogrammi rapidi.
@@ -148,7 +148,7 @@
 /* Le frasi si digitano e si cancellano a intervalli di dieci secondi. */
 (function () {
   const el = document.getElementById('transmission-text');
-  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!el) return;
   const phrases = [
     'maybe we should both make real friends',
     'heaven has forsaken the masturbator'

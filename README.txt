@@ -19,15 +19,15 @@ resto 13 → 14.webp). La foto iniziale è il primo di 24 fotogrammi,
 ciascuno mostrato per 0,05 secondi. Poi resta la foto successiva.
 Le raffiche iniziano ogni 23 secondi: 1,2 secondi di foto rapide e
 21,8 secondi di pausa. Si riparte dalla foto rimasta in pausa.
-La sequenza rapida è disattivata se è attiva la preferenza di sistema per
-la riduzione del movimento.
+Foto, frasi e glitch funzionano anche se il browser segnala la preferenza
+di sistema per la riduzione del movimento.
 
 MODIFICHE VISIVE
 Il titolo ARSTE è più in basso e non è ruotato. Sopra c'è la scritta
 corsiva «(alias)». ARSTE glitcha dopo 4 secondi, poi ogni 30 secondi,
 con gli stessi blocchi di colore della versione iniziale.
-Il gradiente parte sotto la prima schermata e sale durante lo scroll;
-la cornice resta sottile e bianca come sulle altre pagine.
+Il gradiente parte sotto la prima schermata e sale durante lo scroll.
+La cornice della home è stata eliminata.
 In alto a destra appare l'orario locale; le frasi a sinistra usano
 Michroma, lo stesso carattere dei numeri in alto a sinistra nella
 versione precedente.
@@ -38,3 +38,10 @@ Il testo di presentazione è in index.html. Le due frasi sono nell'elenco
 del riferimento: per avere il carattere esatto occorre il relativo font.
 
 Il sito non richiede build, framework o installazione.
+
+PUBBLICAZIONE
+Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
+del repository devono esserci index.html, style.css, script.js e la cartella
+antenne con 01.webp ... 14.webp. index.html richiama style.css?v=4 e
+script.js?v=4 per evitare la vecchia versione in cache. Dopo la pubblicazione
+aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).
