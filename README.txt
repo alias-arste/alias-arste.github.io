@@ -6,6 +6,15 @@ sostituendo index.html, style.css e script.js e aggiungendo la cartella antenne.
 Le pagine lavori.html e ispirazioni.html sono incluse nel pacchetto completo,
 ma i pulsanti 01 e 02 sulla home non aprono quelle pagine.
 
+FOTO PERSONALE
+La foto quadrata fornita (1773 × 1773 px) è già inclusa nell'archivio
+come mia-foto.webp, nella stessa cartella di index.html. Per cambiarla,
+sostituisci quel file con un'altra immagine WebP mantenendo lo stesso nome.
+Su desktop (larghezza da 900 px) compare, in trasparenza, quando si arriva
+al riquadro di presentazione; la foto sporge dal suo bordo destro. Su
+telefono e schermi più stretti resta nascosta. Puoi cambiare il nome
+nell'attributo src dell'elemento #about-portrait in index.html.
+
 FOTOGRAFIE
 Le 14 immagini inviate sono già nella cartella antenne, rinominate casualmente
 01.webp ... 14.webp. Non sono state ritagliate o ricodificate. Il file
@@ -65,9 +74,9 @@ Per scrivere la tua presentazione, apri index.html e cerca
 mostra il cursore alla fine del testo.
 Se premi 01 compare in alto a sinistra un riquadro bianco che digita
 "sono (ancora) troppo timido"; se premi 02 digita
-"sono (ancora) troppo stanco di essere performativo". Il riquadro
+"sono (ancora) troppo stanco". Il riquadro
 scompare dopo tre secondi. I messaggi si cambiano con l'attributo
-data-message dei due pulsanti in index.html.
+data-message dei due pulsanti in index.html. Il cursore del riquadro è uno solo.
 Le frasi francesi 7 e 29 hanno sintassi e accenti corretti.
 La frase va a capo appena raggiunge metà della larghezza dello schermo.
 Il titolo usa Bodoni Moda in tondo come approssimazione
@@ -89,6 +98,6 @@ Il sito non richiede build, framework o installazione.
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp. index.html richiama style.css?v=13 e
-script.js?v=13 per evitare la vecchia versione in cache. Dopo la pubblicazione
+antenne con 01.webp ... 14.webp. index.html richiama style.css?v=14 e
+script.js?v=14 per evitare la vecchia versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).

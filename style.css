@@ -400,6 +400,7 @@ body.arste-home::before { display: none; }
   transform: translate3d(0, var(--about-ascii-shift, 0px), 0);
 }
 .about-panel {
+  position: relative; overflow: visible;
   min-height: 335px; padding: clamp(17px, 2.4vw, 33px);
   display: flex; flex-direction: column; justify-content: space-between;
 }
@@ -408,6 +409,22 @@ body.arste-home::before { display: none; }
 .about-copy h2 { font: italic 500 clamp(2.6rem, 6vw, 5.5rem)/1 var(--serif); letter-spacing: -.04em; margin-bottom: 1.3rem; }
 .about-copy p { font: 400 clamp(.86rem, 1.18vw, 1.03rem)/1.7 var(--mono); }
 .arste-home .about-copy .cursor { background: #fff; margin-left: .15em; }
+/* La foto appare solo su desktop, sfumata, oltre il lato destro del riquadro. */
+.about-portrait { display: none; }
+@media (min-width: 900px) {
+  .about-copy { position: relative; z-index: 1; max-width: min(54ch, calc(100% - clamp(180px, 19vw, 280px))); }
+  .about-portrait {
+    display: block; position: absolute; z-index: 2;
+    right: -clamp(34px, 4vw, 70px); top: 50%;
+    width: clamp(205px, 23vw, 300px); aspect-ratio: 1;
+    visibility: hidden; opacity: 0; pointer-events: none;
+    transform: translate3d(0, calc(-50% + 28px), 0);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .about-portrait.is-loaded { visibility: visible; }
+  .about-portrait.is-visible { opacity: .76; transform: translate3d(0, -50%, 0); }
+  .about-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+}
 .arste-links { margin: clamp(85px, 14vw, 200px) 0 clamp(80px, 12vw, 170px) auto; max-width: 900px; display: flex; flex-direction: column; }
 .links-label { font: .68rem/1.3 var(--mono); letter-spacing: .1em; margin-bottom: 28px; }
 .arste-links button {
@@ -433,7 +450,6 @@ body.arste-home::before { display: none; }
   overflow-wrap: anywhere;
 }
 .home-toast[hidden] { display: none; }
-.home-toast .terminal-caret::after { content: '▌'; animation: arste-blink .7s steps(1) infinite; }
 .arste-footer { padding: 24px 0; border-top: 1px solid rgba(255,255,255,.35); display: flex; justify-content: space-between; gap: 1rem; font: .67rem var(--mono); }
 .arste-footer a { text-decoration: none; }
 .arste-footer a:hover { text-decoration: underline; }
@@ -454,5 +470,5 @@ body.arste-home::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .arste-links button { transition: none; }
   .arste-links button.is-typing .type-target::after { animation: none; }
-  .home-toast .terminal-caret::after { animation: none; }
+  .about-portrait { transition: none; }
 }

@@ -339,6 +339,29 @@
   links.forEach((link) => observer.observe(link));
 })();
 
+/* La foto personale entra dolcemente quando si raggiunge il riquadro. */
+(function () {
+  const portrait = document.getElementById('about-portrait');
+  if (!portrait) return;
+  const img = portrait.querySelector('img');
+  function revealWhenReady() {
+    if (!img.naturalWidth) return; // Aspetta che venga aggiunta mia-foto.webp.
+    portrait.classList.add('is-loaded');
+    if (!('IntersectionObserver' in window)) {
+      portrait.classList.add('is-visible');
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      portrait.classList.add('is-visible');
+      observer.disconnect();
+    }, { threshold: .25 });
+    observer.observe(portrait.closest('.about-panel'));
+  }
+  if (img.complete) revealWhenReady();
+  else img.addEventListener('load', revealWhenReady, { once: true });
+})();
+
 /* I pulsanti 01/02 digitano un messaggio temporaneo in alto a sinistra. */
 (function () {
   const toast = document.getElementById('home-toast');
