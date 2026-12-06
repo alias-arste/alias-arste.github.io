@@ -663,3 +663,23 @@ body.fav-page::before {
 @media (max-width: 820px), (pointer: coarse) {
   .scroll-indicator { display: none !important; }
 }
+@media (max-width: 820px) {
+  .arste-home .antenna-stage {
+    height: 175svh;
+    min-height: 0;
+  }
+
+  .arste-home .antenna-sticky {
+    min-height: 0;
+  }
+
+  .arste-home .antenna-ascii,
+  .arste-home .arste-mark,
+  .arste-home .arste-alias {
+    will-change: transform;
+  }
+
+  .arste-home .antenna-ascii {
+    text-shadow: none;
+  }
+}
