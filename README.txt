@@ -53,8 +53,7 @@ Ogni scheda occupa tutta la larghezza; titolo, autore e descrizione
 formano un gruppo centrato verticalmente sul contenuto. Solo la prima
 scheda ha una linea puntinata sopra e solo l'ultima ne ha una sotto;
 le linee partono dal bordo del contenuto verso il lato del testo.
-Su mobile resta soltanto la linea inferiore; il footer non aggiunge
-una seconda riga sopra di essa.
+Su mobile non compaiono linee puntinate né sopra né sotto le schede.
 Video e testo si alternano sinistra/destra tra una scheda e la successiva.
 Non ci sono linee né spazi tra le schede. Sul telefono titolo,
 autore e descrizione stanno sotto il contenuto. Su mobile, in FAV,
@@ -190,6 +189,6 @@ favicon.webp e favicon-light.webp.
 Se nel repository esiste ancora la vecchia pagina ispirazioni.html,
 eliminala: ora la pagina si chiama fav.html e tutti i link puntano lì.
 index.html e lavori.html richiamano style.css?v=25; fav.html
-richiama style.css?v=32 e script.js?v=30 per evitare la vecchia
+richiama style.css?v=33 e script.js?v=30 per evitare la vecchia
 versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).
