@@ -6,12 +6,10 @@
   tick(); setInterval(tick, 1000);
 })();
 
-/* Su ARSTE e FAV: tre ritagli cambiano rapidamente posizione e permutano RGB. */
+/* Su ARSTE i tre ritagli sono RGB; su FAV i quattro ritagli sono YMCK. */
 (function () {
   const marks = document.querySelectorAll('.arste-mark, .fav-mark');
   if (!marks.length) return;
-  const colors = ['#ff3b30', '#00ff5a', '#1d5bff'];
-  const thirds = [[0, 66.667], [33.333, 33.333], [66.667, 0]];
   const shuffle = (values) => {
     const result = [...values];
     for (let i = result.length - 1; i > 0; i--) {
@@ -22,6 +20,14 @@
   };
   function glitch(mark) {
     const slices = Array.from(mark.querySelectorAll('.rgb-slice'));
+    const colors = mark.classList.contains('fav-mark')
+      ? ['#fff000', '#ff00a8', '#00dafa', '#000000']
+      : ['#ff3b30', '#00ff5a', '#1d5bff'];
+    const bands = slices.map((_, index) => {
+      const top = 100 * index / slices.length;
+      const bottom = 100 * (slices.length - index - 1) / slices.length;
+      return [top, bottom];
+    });
     let frame = 0;
     function paint() {
       if (frame === 16) {
@@ -29,9 +35,9 @@
         return;
       }
       const frameColors = shuffle(colors);
-      const frameThirds = shuffle(thirds);
+      const frameBands = shuffle(bands);
       slices.forEach((slice, index) => {
-        const [top, bottom] = frameThirds[index];
+        const [top, bottom] = frameBands[index];
         const left = Math.floor(Math.random() * 12);
         const right = Math.floor(Math.random() * 12);
         const x = Math.floor(Math.random() * 37) - 18;
@@ -399,7 +405,6 @@
 (function () {
   const list = document.getElementById('inspo-list');
   if (!list) return;
-  const placeholder = document.getElementById('inspo-empty');
   const filenamePattern = /^(\d{3}) - .+\.txt$/i;
   const base = new URL('inspo/', document.baseURI);
 
@@ -517,10 +522,7 @@
   async function start() {
     const files = (await discoverFiles()).filter((name) => filenamePattern.test(name))
       .sort((a, b) => Number(b.slice(0, 3)) - Number(a.slice(0, 3)) || b.localeCompare(a));
-    if (!files.length) {
-      placeholder.textContent = 'qui compariranno le cose che mi piacciono';
-      return;
-    }
+    if (!files.length) return;
     const results = await Promise.allSettled(files.map(makeEntry));
     const fragment = document.createDocumentFragment();
     let failed = 0;
@@ -534,7 +536,6 @@
         fragment.append(warning);
       }
     });
-    placeholder.remove();
     list.append(fragment);
     if (failed) console.warn(`${failed} file inspo non caricati.`);
   }

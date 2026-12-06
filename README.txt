@@ -90,8 +90,12 @@ La cornice della home è stata eliminata.
 In alto a destra appare l'orario locale; le frasi a sinistra usano
 Michroma, lo stesso carattere dei numeri in alto a sinistra nella
 versione precedente.
-La pagina FAV usa le stesse frasi e lo stesso glitch RGB. Il testo in
-corsivo accanto a FAV scorre senza interruzione, e il bordo si chiude
+La pagina FAV usa le stesse frasi e un glitch YMCK a quattro ritagli,
+mentre ARSTE nella home conserva i tre ritagli RGB. FAV si trova il 10%
+della larghezza dello schermo più a destra e il 30% della propria altezza
+più in basso; i valori sono nella regola .fav-heading in style.css.
+Il testo in corsivo scorre su tutta la larghezza, senza sfumature e senza
+interruzione, sfiorando il titolo; il bordo si chiude
 solo alla fine della pagina. Il pulsante lavori in alto mostra un
 messaggio bianco e nero. La home ora mostra i link a Instagram
 (alias.arste) e Spotify (m.arste) nel footer.
