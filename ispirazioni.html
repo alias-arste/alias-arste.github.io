@@ -1,101 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-<link rel="icon" type="image/webp" href="favicon.webp">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono&family=Michroma&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<title>ispirazioni — ARSTE</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta name="description" content="FAV — cose che mi piacciono, ARSTE.">
+  <link rel="icon" type="image/webp" href="favicon.webp" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/webp" href="favicon-light.webp" media="(prefers-color-scheme: light)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Mono&family=Michroma&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=16">
+  <title>FAV — ARSTE</title>
 </head>
-<body class="t-black">
-<header class="top">
-  <div class="hud">
-    <span>25555555544426222335555555866669337777</span><br>
-    <span>// NODE_ARSTE &middot; N77</span>
-    <span class="conn">- // connected to host -</span>
-    <pre>int sei_qui = 1;
-if (sei_qui) {
-    benvenuto();
-}</pre>
-  </div>
-  <nav aria-label="Navigazione principale">
-    <span class="clock" id="clock">--:--:--</span>
-    <a href="index.html" >home</a>
-    <a href="lavori.html" >lavori</a>
-    <a href="ispirazioni.html" aria-current="page">ispirazioni</a>
-    <svg class="smile" viewBox="0 0 30 18" fill="currentColor" aria-hidden="true"><path d="M0 0h30v4l-9 10h-3l-3 4-3-4H9L0 4z"/><rect x="7" y="4" width="3" height="4" fill="#2e3192"/><rect x="20" y="4" width="3" height="4" fill="#2e3192"/></svg>
-  </nav>
-</header>
+<body class="t-black fav-page">
+  <header class="top fav-top">
+    <p class="transmission" aria-label="Frasi in trasmissione"><span id="transmission-text">maybe we should both make real friends!</span><span class="terminal-caret" aria-hidden="true"></span></p>
+    <nav aria-label="Navigazione principale">
+      <time class="clock" id="clock" aria-label="Ora locale">--:--:--</time>
+      <a href="index.html">home</a>
+      <button type="button" class="fav-work-trigger" data-message="sono (ancora) troppo timido">lavori</button>
+      <a href="ispirazioni.html" aria-current="page">fav</a>
+    </nav>
+  </header>
 
-<main class="page">
-  <div class="page-head">
-    <h1><span class="stretch" data-text="ispirazioni">ispirazioni</span></h1>
-    <span class="script">cosa mi accende</span>
-    <p class="page-intro">Musica, immagini e persone che mi hanno influenzato. Copia un blocco per aggiungerne altri.</p>
-  </div>
+  <main class="fav-main">
+    <header class="fav-heading">
+      <h1 class="fav-mark">FAV<span class="rgb-slice rgb-red" aria-hidden="true">FAV</span><span class="rgb-slice rgb-green" aria-hidden="true">FAV</span><span class="rgb-slice rgb-blue" aria-hidden="true">FAV</span></h1>
+      <div class="fav-marquee" aria-label="he's the beautifullest, fragilest, still strong, dark and divine. in the littleness of his movements he hides himself; he invents a charm that makes him invisible. hides in the hair. can i hide there too?? hide in the hair of him?? seek solace, sanctuary">
+        <div class="fav-marquee-track" aria-hidden="true">
+          <span>he's the beautifullest, fragilest, still strong, dark and divine. in the littleness of his movements he hides himself; he invents a charm that makes him invisible. hides in the hair. can i hide there too?? hide in the hair of him?? seek solace, sanctuary —&nbsp;</span>
+          <span>he's the beautifullest, fragilest, still strong, dark and divine. in the littleness of his movements he hides himself; he invents a charm that makes him invisible. hides in the hair. can i hide there too?? hide in the hair of him?? seek solace, sanctuary —&nbsp;</span>
+        </div>
+      </div>
+    </header>
 
-  <div class="insp">
-    <article class="win">
-      <div class="bar"><i></i><i></i><i></i><span class="url">musica.mp3</span></div>
-      <div class="win-body">
-        <h2>Ninajirachi — I Love My Computer</h2>
-        <p class="by">VISUAL: ARIA ZARZYCKI E ALTRI</p>
-        <p>L'album e il video che hanno dato l'estetica a questo sito: computer, torri radio, glitch, caos digitale.</p>
-        <span class="tag">musica</span><a class="ext" href="https://www.youtube.com/watch?v=RKybAhTw8iE" target="_blank" rel="noopener">guarda il video</a>
-      </div>
-    </article>
-    <article class="win">
-      <div class="bar"><i></i><i></i><i></i><span class="url">immagine.png</span></div>
-      <div class="win-body">
-        <h2>Titolo ispirazione</h2>
-        <p class="by">AUTORE</p>
-        <p>Perché ti ha colpito, in due righe.</p>
-        <span class="tag">arte</span>
-      </div>
-    </article>
-    <article class="win">
-      <div class="bar"><i></i><i></i><i></i><span class="url">libro.pdf</span></div>
-      <div class="win-body">
-        <h2>Titolo ispirazione</h2>
-        <p class="by">AUTORE</p>
-        <p>Cosa ti ha lasciato.</p>
-        <span class="tag">lettura</span>
-      </div>
-    </article>
-    <article class="win">
-      <div class="bar"><i></i><i></i><i></i><span class="url">film.avi</span></div>
-      <div class="win-body">
-        <h2>Titolo ispirazione</h2>
-        <p class="by">AUTORE</p>
-        <p>Una scena, un'atmosfera, un'idea che ti è rimasta.</p>
-        <span class="tag">cinema</span>
-      </div>
-    </article>
-    <article class="win">
-      <div class="bar"><i></i><i></i><i></i><span class="url">persona.jpg</span></div>
-      <div class="win-body">
-        <h2>Nome di qualcuno</h2>
-        <p class="by">COSA FA</p>
-        <p>Perché la/lo ammiri.</p>
-        <span class="tag">persone</span>
-      </div>
-    </article>
-    <article class="win">
-      <div class="bar"><i></i><i></i><i></i><span class="url">altro.txt</span></div>
-      <div class="win-body">
-        <h2>Qualsiasi cosa</h2>
-        <p class="by">FONTE</p>
-        <p>Un sito, un gioco, un oggetto, un posto.</p>
-        <span class="tag">varie</span>
-      </div>
-    </article>
-  </div>
-</main>
+    <div class="inspo-list" id="inspo-list" aria-live="polite">
+      <p class="inspo-empty" id="inspo-empty">caricamento delle cose che mi piacciono<span class="terminal-caret" aria-hidden="true"></span></p>
+    </div>
+  </main>
 
-<footer><span>&copy; ARSTE</span><a href="index.html">torna alla home</a></footer>
-<script src="script.js"></script>
+  <footer class="fav-footer"><span>FAV / ARSTE</span><a href="index.html">torna alla home ↑</a></footer>
+  <div class="home-toast" id="home-toast" role="status" aria-live="polite" aria-atomic="true" hidden><span class="home-toast-text" aria-hidden="true"></span><span class="terminal-caret" aria-hidden="true"></span></div>
+  <script src="script.js?v=16"></script>
 </body>
 </html>

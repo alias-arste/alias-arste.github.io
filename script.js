@@ -6,11 +6,10 @@
   tick(); setInterval(tick, 1000);
 })();
 
-/* In home: tre ritagli cambiano rapidamente posizione e permutano RGB. */
+/* Su ARSTE e FAV: tre ritagli cambiano rapidamente posizione e permutano RGB. */
 (function () {
-  const mark = document.querySelector('.arste-mark');
-  if (!mark) return;
-  const slices = Array.from(mark.querySelectorAll('.rgb-slice'));
+  const marks = document.querySelectorAll('.arste-mark, .fav-mark');
+  if (!marks.length) return;
   const colors = ['#ff3b30', '#00ff5a', '#1d5bff'];
   const thirds = [[0, 66.667], [33.333, 33.333], [66.667, 0]];
   const shuffle = (values) => {
@@ -21,7 +20,8 @@
     }
     return result;
   };
-  function glitch() {
+  function glitch(mark) {
+    const slices = Array.from(mark.querySelectorAll('.rgb-slice'));
     let frame = 0;
     function paint() {
       if (frame === 16) {
@@ -45,9 +45,9 @@
       window.setTimeout(paint, 50);
     }
     paint();
-    window.setTimeout(glitch, 20_000);
+    window.setTimeout(() => glitch(mark), 20_000);
   }
-  window.setTimeout(glitch, 2_500);
+  marks.forEach((mark) => window.setTimeout(() => glitch(mark), 2_500));
 })();
 
 /* linee sottili che collegano i riquadri al titolo (home) */
@@ -86,7 +86,7 @@
 
 /* glitch a blocchi di pixel (stile datamosh) */
 (function () {
-  if (document.body.classList.contains("arste-home")) return;
+  if (document.body.classList.contains("arste-home") || document.body.classList.contains("fav-page")) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = document.createElement("canvas");
   cv.id = "mosh";
@@ -314,7 +314,7 @@
 
 /* Le due voci compaiono digitandosi quando entrano nello schermo. */
 (function () {
-  const links = Array.from(document.querySelectorAll('.arste-links button[data-type]'));
+  const links = Array.from(document.querySelectorAll('.arste-links .directory[data-type]'));
   if (!links.length || !('IntersectionObserver' in window) ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver((entries) => {
@@ -370,7 +370,7 @@
   let typingTimer;
   let hideTimer;
   let generation = 0;
-  document.querySelectorAll('.arste-links button[data-message]').forEach((button) => {
+  document.querySelectorAll('.arste-links button[data-message], .fav-work-trigger[data-message]').forEach((button) => {
     button.addEventListener('click', () => {
       clearTimeout(typingTimer);
       clearTimeout(hideTimer);
@@ -393,5 +393,151 @@
       }, 3000);
     });
   });
+})();
+
+/* FAV: ogni scheda nasce da un .txt numerato in inspo/ e da un file content/. */
+(function () {
+  const list = document.getElementById('inspo-list');
+  if (!list) return;
+  const placeholder = document.getElementById('inspo-empty');
+  const filenamePattern = /^(\d{3}) - .+\.txt$/i;
+  const base = new URL('inspo/', document.baseURI);
+
+  async function discoverFiles() {
+    // Su GitHub Pages Jekyll genera automaticamente l'elenco dei file presenti.
+    try {
+      const response = await fetch(new URL('files.html', base), { cache: 'no-store' });
+      if (response.ok) {
+        const files = JSON.parse(await response.text());
+        if (Array.isArray(files) && files.some((path) => filenamePattern.test(String(path).split('/').pop()))) {
+          return files.map((path) => String(path).split('/').pop());
+        }
+      }
+    } catch (_) { /* Sito senza Jekyll: usa l'elenco pubblico del repository. */ }
+    try {
+      const response = await fetch('https://api.github.com/repos/alias-arste/alias-arste.github.io/contents/inspo', {
+        headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store'
+      });
+      if (!response.ok) throw new Error('Elenco non disponibile');
+      const entries = await response.json();
+      return Array.isArray(entries) ? entries.filter((entry) => entry.type === 'file').map((entry) => entry.name) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function parseMetadata(text) {
+    const data = {};
+    let field = '';
+    for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+      const match = line.match(/^(TITLE|DESCRIPTION|CONTENT)\s*:\s*(.*)$/i);
+      if (match) {
+        field = match[1].toUpperCase();
+        data[field] = match[2].trim();
+      } else if (field === 'DESCRIPTION' && line.trim()) {
+        data.DESCRIPTION += `\n${line.trim()}`;
+      }
+    }
+    if (!data.TITLE || !data.DESCRIPTION || !data.CONTENT ||
+        !/^[^/\\?#]+\.[^/\\?#]+$/.test(data.CONTENT) || data.CONTENT.startsWith('.')) {
+      throw new Error('Servono TITLE, DESCRIPTION e CONTENT (solo il nome del file).');
+    }
+    return data;
+  }
+
+  async function contentElement(data) {
+    const name = data.CONTENT;
+    const url = new URL(`content/${encodeURIComponent(name)}`, base).href;
+    const extension = name.split('.').pop().toLowerCase();
+    let node;
+    if (['png', 'jpg', 'jpeg', 'webp', 'gif', 'avif', 'svg'].includes(extension)) {
+      node = document.createElement('img');
+      node.alt = data.TITLE;
+      node.loading = 'lazy';
+      node.src = url;
+    } else if (['mp4', 'webm', 'mov'].includes(extension)) {
+      node = document.createElement('video');
+      node.controls = true;
+      node.preload = 'metadata';
+      node.playsInline = true;
+      node.src = url;
+    } else if (['mp3', 'ogg', 'wav', 'm4a'].includes(extension)) {
+      node = document.createElement('audio');
+      node.controls = true;
+      node.preload = 'metadata';
+      node.src = url;
+    } else if (extension === 'pdf') {
+      node = document.createElement('object');
+      node.type = 'application/pdf';
+      node.data = url;
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = 'apri il PDF';
+      node.append(link);
+    } else if (extension === 'html' || extension === 'htm') {
+      node = document.createElement('iframe');
+      node.title = data.TITLE;
+      node.loading = 'lazy';
+      node.setAttribute('sandbox', 'allow-scripts allow-popups');
+      node.src = url;
+    } else if (extension === 'txt') {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Contenuto non trovato: ${name}`);
+      node = document.createElement('pre');
+      node.className = 'inspo-text-file';
+      node.textContent = await response.text();
+    } else {
+      node = document.createElement('a');
+      node.href = url;
+      node.textContent = `apri ${name}`;
+    }
+    return node;
+  }
+
+  async function makeEntry(filename) {
+    const response = await fetch(new URL(encodeURIComponent(filename), base));
+    if (!response.ok) throw new Error(`File non trovato: ${filename}`);
+    const data = parseMetadata(await response.text());
+    const entry = document.createElement('article');
+    entry.className = 'inspo-entry';
+    const media = document.createElement('div');
+    media.className = 'inspo-media';
+    media.append(await contentElement(data));
+    const copy = document.createElement('div');
+    copy.className = 'inspo-copy';
+    const heading = document.createElement('h2');
+    heading.textContent = data.TITLE;
+    const description = document.createElement('p');
+    description.textContent = data.DESCRIPTION;
+    copy.append(heading, description);
+    entry.append(media, copy);
+    return entry;
+  }
+
+  async function start() {
+    const files = (await discoverFiles()).filter((name) => filenamePattern.test(name))
+      .sort((a, b) => Number(b.slice(0, 3)) - Number(a.slice(0, 3)) || b.localeCompare(a));
+    if (!files.length) {
+      placeholder.textContent = 'qui compariranno le cose che mi piacciono';
+      return;
+    }
+    const results = await Promise.allSettled(files.map(makeEntry));
+    const fragment = document.createDocumentFragment();
+    let failed = 0;
+    results.forEach((result, index) => {
+      if (result.status === 'fulfilled') fragment.append(result.value);
+      else {
+        failed += 1;
+        const warning = document.createElement('p');
+        warning.className = 'inspo-empty';
+        warning.textContent = `${files[index]}: ${result.reason.message}`;
+        fragment.append(warning);
+      }
+    });
+    placeholder.remove();
+    list.append(fragment);
+    if (failed) console.warn(`${failed} file inspo non caricati.`);
+  }
+  start();
 })();
 

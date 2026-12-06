@@ -2,9 +2,10 @@ ARSTE — sito statico aggiornato
 
 Apri index.html per vedere la pagina iniziale. Per aggiornare GitHub Pages,
 carica nella radice del tuo repository il contenuto di questo archivio,
-sostituendo index.html, style.css e script.js e aggiungendo la cartella antenne.
-Le pagine lavori.html e ispirazioni.html sono incluse nel pacchetto completo,
-ma i pulsanti 01 e 02 sulla home non aprono quelle pagine.
+sostituendo index.html, ispirazioni.html, style.css e script.js e aggiungendo
+le cartelle antenne e inspo.
+Le pagine lavori.html e ispirazioni.html sono incluse nel pacchetto completo.
+Nella home, 01 mostra il messaggio temporaneo e 02 apre la pagina FAV.
 
 FOTO PERSONALE
 La foto quadrata fornita (1773 × 1773 px) è già inclusa nell'archivio
@@ -17,8 +18,34 @@ telefono e schermi più stretti resta nascosta. Puoi cambiare il nome
 nell'attributo src dell'elemento #about-portrait in index.html.
 
 ICONA DEL SITO
-La seconda immagine inviata è inclusa come favicon.webp nella radice
-del sito ed è collegata a index.html, lavori.html e ispirazioni.html.
+Le due icone trasparenti inviate sono incluse nella radice: favicon.webp
+è bianca per il browser in modalità scura; favicon-light.webp è scura
+per il browser in modalità chiara. Sono collegate a tutte e tre le pagine.
+
+FAV — AGGIUNGERE UNA COSA CHE TI PIACE
+Apri la cartella inspo/ e crea un file con un nome come
+001 - radio e cemento.txt. Scrivi dentro, per esempio:
+
+TITLE: Radio e cemento
+DESCRIPTION: Una frase su quello che mi piace di questa immagine.
+CONTENT: radio-e-cemento.webp
+
+Metti radio-e-cemento.webp dentro inspo/content/, poi carica entrambi
+i file su GitHub. CONTENT contiene solo il nome del file, senza percorso.
+Puoi aggiungere più righe alla DESCRIPTION. Le tre etichette TITLE,
+DESCRIPTION e CONTENT devono essere scritte esattamente così.
+I numeri più alti appaiono per primi (002 prima di 001). Il file
+inspo/ESEMPIO.txt è solo una guida e non appare nel sito.
+Puoi usare come contenuto immagini (WebP, PNG, JPG, GIF, AVIF, SVG),
+video (MP4, WebM), audio (MP3, OGG, WAV, M4A), PDF, HTML e TXT.
+Su desktop il contenuto è a sinistra e si adatta alla propria dimensione;
+titolo corsivo e descrizione sono a destra. Sul telefono la descrizione
+sta sotto il contenuto. Non serve cambiare script.js quando aggiungi file.
+GitHub Pages, se usa la pubblicazione standard, genera automaticamente
+l'elenco tramite inspo/files.html; con pubblicazione senza Jekyll il sito
+prova a leggere i nomi dal repository pubblico alias-arste.github.io.
+Il file HTML di indice mostra un modello Liquid se aperto direttamente
+dal computer: per provare le nuove schede usa il sito pubblicato.
 
 FOTOGRAFIE
 Le 14 immagini inviate sono già nella cartella antenne, rinominate casualmente
@@ -63,6 +90,11 @@ La cornice della home è stata eliminata.
 In alto a destra appare l'orario locale; le frasi a sinistra usano
 Michroma, lo stesso carattere dei numeri in alto a sinistra nella
 versione precedente.
+La pagina FAV usa le stesse frasi e lo stesso glitch RGB. Il testo in
+corsivo accanto a FAV scorre senza interruzione, e il bordo si chiude
+solo alla fine della pagina. Il pulsante lavori in alto mostra un
+messaggio bianco e nero. La home ora mostra i link a Instagram
+(alias.arste) e Spotify (m.arste) nel footer.
 
 PERSONALIZZAZIONE
 Il testo di presentazione è in index.html. Le frasi sono nell'elenco
@@ -78,10 +110,10 @@ Per scrivere la tua presentazione, apri index.html e cerca
 <span class="cursor"> finale: lascia lo span al suo posto perché
 mostra il cursore alla fine del testo.
 Se premi 01 compare in alto a sinistra un riquadro bianco che digita
-"sono (ancora) troppo timido"; se premi 02 digita
-"sono (ancora) troppo stanco". Il riquadro
+"sono (ancora) troppo timido". Il riquadro
 scompare dopo tre secondi. I messaggi si cambiano con l'attributo
-data-message dei due pulsanti in index.html. Il cursore del riquadro è uno solo.
+data-message del pulsante in index.html. Il cursore del riquadro è uno solo.
+La voce 02, "cose che mi piacciono", apre ispirazioni.html (titolo FAV).
 Le frasi francesi 7 e 29 hanno sintassi e accenti corretti.
 La frase va a capo appena raggiunge metà della larghezza dello schermo.
 Il titolo usa Bodoni Moda in tondo come approssimazione
@@ -103,7 +135,8 @@ Il sito non richiede build, framework o installazione.
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp, oltre a mia-foto.webp e favicon.webp.
-index.html richiama style.css?v=15 e script.js?v=15 per evitare la vecchia
+antenne con 01.webp ... 14.webp, la cartella inspo, mia-foto.webp,
+favicon.webp e favicon-light.webp.
+index.html richiama style.css?v=16 e script.js?v=16 per evitare la vecchia
 versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).

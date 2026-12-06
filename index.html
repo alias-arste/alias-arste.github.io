@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2e3192">
   <meta name="description" content="ARSTE — lavori, ispirazioni e segnali.">
-  <link rel="icon" type="image/webp" href="favicon.webp">
+  <link rel="icon" type="image/webp" href="favicon.webp" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/webp" href="favicon-light.webp" media="(prefers-color-scheme: light)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Mono&family=Michroma&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <title>ARSTE</title>
 </head>
 <body class="t-blue arste-home" id="top">
@@ -611,12 +612,18 @@
       <nav class="arste-links" aria-label="Esplora ARSTE">
         <span class="links-label">SELECT /</span>
         <button type="button" class="directory" data-type="i miei lavori" data-message="sono (ancora) troppo timido"><span class="link-prefix" aria-hidden="true">&gt; 01 / </span><span class="type-target">i miei lavori</span></button>
-        <button type="button" class="directory" data-type="le mie ispirazioni" data-message="sono (ancora) troppo stanco"><span class="link-prefix" aria-hidden="true">&gt; 02 / </span><span class="type-target">le mie ispirazioni</span></button>
+        <a href="ispirazioni.html" class="directory" data-type="cose che mi piacciono"><span class="link-prefix" aria-hidden="true">&gt; 02 / </span><span class="type-target">cose che mi piacciono</span></a>
       </nav>
-      <footer class="arste-footer"><span>© ARSTE</span><a href="#top">TORNA SU ↑</a></footer>
+      <footer class="arste-footer">
+        <div class="arste-socials">
+          <a href="https://www.instagram.com/alias.arste/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: alias.arste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-2.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg><span>instagram</span></a>
+          <a href="https://open.spotify.com/user/xw4qrdn78na6xw8qgjw3klt8a?si=ec5cbb44e27f4d00" target="_blank" rel="noopener noreferrer" aria-label="Spotify: m.arste"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5.5 8.5c4.1-1.2 9.3-.6 13 1.8M6.3 11.6c3.5-.9 7.7-.4 10.8 1.5M7 14.6c3-.6 6.4-.2 9 1.4" fill="none" stroke="#2e3192" stroke-width="1.35" stroke-linecap="round"/></svg><span>spotify</span></a>
+        </div>
+        <a href="#top">TORNA SU ↑</a>
+      </footer>
     </section>
   </main>
   <div class="home-toast" id="home-toast" role="status" aria-live="polite" aria-atomic="true" hidden><span class="home-toast-text" aria-hidden="true"></span><span class="terminal-caret" aria-hidden="true"></span></div>
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>
