@@ -23,10 +23,13 @@ Le due icone trasparenti inviate sono incluse nella radice: favicon.webp
 per il browser in modalità chiara. Sono collegate a tutte e tre le pagine.
 
 FAV — AGGIUNGERE UNA COSA CHE TI PIACE
+La scheda «I Love My Computer» è già inclusa nel file
+inspo/001 - I Love My Computer.txt e appare con il video YouTube.
 Apri la cartella inspo/ e crea un file con un nome come
 001 - radio e cemento.txt. Scrivi dentro, per esempio:
 
 TITLE: Radio e cemento
+AUTHOR: nome dell'autore
 DESCRIPTION: Una frase su quello che mi piace di questa immagine.
 CONTENT: radio-e-cemento.webp
 
@@ -37,21 +40,31 @@ CONTENT: https://example.com/immagine.webp
 oppure un link YouTube, come
 CONTENT: https://www.youtube.com/watch?v=RKybAhTw8iE
 In questi due casi non devi caricare alcun file in inspo/content/.
-Puoi aggiungere più righe alla DESCRIPTION. Le tre etichette TITLE,
-DESCRIPTION e CONTENT devono essere scritte esattamente così.
-I numeri più alti appaiono per primi (002 prima di 001). Il file
+Puoi aggiungere più righe alla DESCRIPTION. TITLE, DESCRIPTION e CONTENT
+sono obbligatori; AUTHOR è facoltativo e viene mostrato sotto il titolo,
+allineato a destra, senza spazio tra i due. Se vuoi «by» davanti al nome,
+scrivilo nel valore di AUTHOR.
+I numeri più alti appaiono per primi (002 prima di 001); anche un nome
+senza numero funziona, ma si ordina dopo i file numerati. Il file
 inspo/ESEMPIO.txt è solo una guida e non appare nel sito.
 Puoi usare come contenuto immagini (WebP, PNG, JPG, GIF, AVIF, SVG),
 video (MP4, WebM), audio (MP3, OGG, WAV, M4A), PDF, HTML e TXT.
-Su desktop il contenuto è a sinistra e si adatta alla propria dimensione;
-titolo corsivo e descrizione sono a destra. Sul telefono la descrizione
-sta sotto il contenuto. Su mobile, in FAV, orario e tre pulsanti stanno
-in colonna a destra; in alto a sinistra appare fissa la frase
-"sono (ancora) troppo timido". Non serve cambiare script.js quando
-aggiungi file.
-GitHub Pages, se usa la pubblicazione standard, genera automaticamente
-l'elenco tramite inspo/files.html; con pubblicazione senza Jekyll il sito
-prova a leggere i nomi dal repository pubblico alias-arste.github.io.
+Ogni scheda occupa tutta la larghezza e almeno l'altezza dello schermo:
+video e testo si alternano sinistra/destra tra una scheda e la successiva.
+Non ci sono righe puntinate o spazi tra le schede. Sul telefono titolo,
+autore e descrizione stanno sotto il contenuto. Su mobile, in FAV,
+orario e tre pulsanti stanno
+in colonna a destra; in alto a sinistra le frasi continuano a ruotare
+ogni 10 secondi. Il pulsante lavori apre nello stesso angolo il riquadro
+con "sono (ancora) troppo timido", anche sopra le frasi. Non serve cambiare
+script.js quando aggiungi file.
+L'elenco inspo/list.json contiene già il file Ninajirachi ed è il modo
+affidabile di pubblicare nuove schede: aggiungi tra virgolette il nome
+del nuovo file .txt alla lista, separandolo con una virgola, per esempio:
+["001 - I Love My Computer.txt", "002 - radio e cemento.txt"]
+Se GitHub Pages usa Jekyll, inspo/files.html elenca automaticamente gli
+altri file .txt; in alternativa il sito consulta il repository GitHub
+pubblico, ma questa seconda strada può non essere disponibile.
 Il file HTML di indice mostra un modello Liquid se aperto direttamente
 dal computer: per provare le nuove schede usa il sito pubblicato.
 
@@ -163,7 +176,7 @@ antenne con 01.webp ... 14.webp, la cartella inspo, mia-foto.webp,
 favicon.webp e favicon-light.webp.
 Se nel repository esiste ancora la vecchia pagina ispirazioni.html,
 eliminala: ora la pagina si chiama fav.html e tutti i link puntano lì.
-index.html, lavori.html e fav.html richiamano style.css?v=25 e
-script.js?v=25 per evitare la vecchia
+index.html e lavori.html richiamano style.css?v=25; fav.html
+richiama style.css?v=28 e script.js?v=28 per evitare la vecchia
 versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).

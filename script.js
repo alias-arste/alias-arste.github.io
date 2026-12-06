@@ -489,17 +489,28 @@
 (function () {
   const list = document.getElementById('inspo-list');
   if (!list) return;
-  const filenamePattern = /^(\d{3}) - .+\.txt$/i;
+  const filenamePattern = /\.txt$/i;
   const base = new URL('inspo/', document.baseURI);
 
   async function discoverFiles() {
+    // L'elenco locale funziona anche quando Jekyll e l'API di GitHub non sono disponibili.
+    const knownFiles = [];
+    try {
+      const response = await fetch(new URL('list.json', base), { cache: 'no-store' });
+      if (response.ok) {
+        const files = await response.json();
+        if (Array.isArray(files)) knownFiles.push(...files);
+      }
+    } catch (_) { /* Prova anche gli elenchi automatici. */ }
     // Su GitHub Pages Jekyll genera automaticamente l'elenco dei file presenti.
     try {
       const response = await fetch(new URL('files.html', base), { cache: 'no-store' });
       if (response.ok) {
         const files = JSON.parse(await response.text());
-        if (Array.isArray(files) && files.some((path) => filenamePattern.test(String(path).split('/').pop()))) {
-          return files.map((path) => String(path).split('/').pop());
+        if (Array.isArray(files)) {
+          knownFiles.push(...files.filter((path) => /^\/?inspo\/[^/]+\.txt$/i.test(String(path)))
+            .map((path) => String(path).split('/').pop()));
+          return [...new Set(knownFiles)];
         }
       }
     } catch (_) { /* Sito senza Jekyll: usa l'elenco pubblico del repository. */ }
@@ -509,17 +520,18 @@
       });
       if (!response.ok) throw new Error('Elenco non disponibile');
       const entries = await response.json();
-      return Array.isArray(entries) ? entries.filter((entry) => entry.type === 'file').map((entry) => entry.name) : [];
+      if (Array.isArray(entries)) knownFiles.push(...entries.filter((entry) => entry.type === 'file').map((entry) => entry.name));
     } catch (_) {
-      return [];
+      // I file elencati manualmente restano disponibili anche senza l'API.
     }
+    return [...new Set(knownFiles)];
   }
 
   function parseMetadata(text) {
     const data = {};
     let field = '';
     for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
-      const match = line.match(/^(TITLE|DESCRIPTION|CONTENT)\s*:\s*(.*)$/i);
+      const match = line.match(/^(TITLE|AUTHOR|DESCRIPTION|CONTENT)\s*:\s*(.*)$/i);
       if (match) {
         field = match[1].toUpperCase();
         data[field] = match[2].trim();
@@ -558,12 +570,7 @@
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
       iframe.src = `https://www.youtube-nocookie.com/embed/${id}`;
-      const link = document.createElement('a');
-      link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'apri su YouTube ↗';
-      wrapper.append(iframe, link);
+      wrapper.append(iframe);
       return wrapper;
     }
     const localFormats = ['mp4', 'webm', 'mov', 'mp3', 'ogg', 'wav', 'm4a', 'pdf', 'html', 'htm', 'txt'];
@@ -633,16 +640,33 @@
     copy.className = 'inspo-copy';
     const heading = document.createElement('h2');
     heading.textContent = data.TITLE;
+    copy.append(heading);
+    if (data.AUTHOR) {
+      const author = document.createElement('p');
+      author.className = 'inspo-author';
+      author.textContent = data.AUTHOR;
+      copy.append(author);
+    }
     const description = document.createElement('p');
+    description.className = 'inspo-description';
     description.textContent = data.DESCRIPTION;
-    copy.append(heading, description);
+    copy.append(description);
     entry.append(media, copy);
     return entry;
   }
 
   async function start() {
-    const files = (await discoverFiles()).filter((name) => filenamePattern.test(name))
-      .sort((a, b) => Number(b.slice(0, 3)) - Number(a.slice(0, 3)) || b.localeCompare(a));
+    const files = (await discoverFiles()).filter((name) =>
+      typeof name === 'string' && filenamePattern.test(name) &&
+      !name.includes('/') && !name.includes('\\') && name.toLowerCase() !== 'esempio.txt')
+      .sort((a, b) => {
+        const aNumber = a.match(/^(\d+)\s*-/);
+        const bNumber = b.match(/^(\d+)\s*-/);
+        if (aNumber && bNumber) return Number(bNumber[1]) - Number(aNumber[1]) || b.localeCompare(a);
+        if (aNumber) return -1;
+        if (bNumber) return 1;
+        return b.localeCompare(a);
+      });
     if (!files.length) return;
     const results = await Promise.allSettled(files.map(makeEntry));
     const fragment = document.createDocumentFragment();
