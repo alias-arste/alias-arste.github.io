@@ -90,21 +90,26 @@ La cornice della home è stata eliminata.
 In alto a destra appare l'orario locale; le frasi a sinistra usano
 Michroma, lo stesso carattere dei numeri in alto a sinistra nella
 versione precedente.
-La pagina FAV usa le stesse frasi e un glitch YMC a tre ritagli:
-il primo scatta dopo 1,5 secondi e si ripete ogni 20 secondi.
-con giallo, magenta e ciano saturi. ARSTE nella home conserva il suo
+La pagina FAV usa le stesse frasi e un glitch YMC a tre ritagli, con
+giallo, magenta e ciano saturi. Il primo scatta dopo 1,5 secondi e si
+ripete ogni 20 secondi. ARSTE nella home conserva il suo
 glitch RGB a tre ritagli. FAV si trova il 10%
 della larghezza dello schermo più a destra e il 50% della propria altezza
 più in basso; i valori sono nella regola .fav-heading in style.css.
 Il testo in corsivo scorre su tutta la larghezza, senza sfumature e senza
 interruzione; tocca visivamente il bordo inferiore di FAV grazie a
 --fav-script-overlap, mentre la sua altezza segue --fav-down.
-La pagina usa una barra di scorrimento
-sottile, chiara sul fondo scuro, e il footer riporta TORNA SU ↑.
+Il footer riporta TORNA SU ↑.
 Il bordo si chiude
 solo alla fine della pagina. Il pulsante lavori in alto mostra un
 messaggio bianco e nero. La home ora mostra i link a Instagram
 (alias.arste) e Spotify (m.arste) nel footer.
+Su tutte le pagine la barra di scorrimento nativa è nascosta. Su desktop
+un rettangolo bianco sottile segue lo scroll e può essere trascinato
+o usato con le frecce della tastiera quando è selezionato. Su mobile
+non è mostrato alcun indicatore. Il titolo FAV è privo di ombra:
+il glitch YMC è dietro la scritta in movimento, che a sua volta è
+dietro alle lettere bianche di FAV.
 
 PERSONALIZZAZIONE
 Il testo di presentazione è in index.html. Le frasi sono nell'elenco
@@ -149,6 +154,7 @@ antenne con 01.webp ... 14.webp, la cartella inspo, mia-foto.webp,
 favicon.webp e favicon-light.webp.
 Se nel repository esiste ancora la vecchia pagina ispirazioni.html,
 eliminala: ora la pagina si chiama fav.html e tutti i link puntano lì.
-index.html richiama style.css?v=16 e script.js?v=16 per evitare la vecchia
+index.html, lavori.html e fav.html richiamano style.css?v=24 e
+script.js?v=24 per evitare la vecchia
 versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).

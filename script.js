@@ -6,9 +6,91 @@
   tick(); setInterval(tick, 1000);
 })();
 
+/* Su desktop il rettangolo bianco sostituisce la barra nativa in ogni pagina. */
+(function () {
+  const rail = document.createElement('div');
+  rail.className = 'scroll-indicator';
+  rail.setAttribute('role', 'scrollbar');
+  rail.setAttribute('aria-label', 'Scorri la pagina');
+  rail.setAttribute('aria-orientation', 'vertical');
+  rail.setAttribute('aria-valuemin', '0');
+  rail.setAttribute('aria-valuemax', '100');
+  rail.tabIndex = 0;
+  const thumb = document.createElement('div');
+  thumb.className = 'scroll-indicator-thumb';
+  rail.append(thumb);
+  document.body.append(rail);
+
+  const desktop = window.matchMedia('(min-width: 821px) and (pointer: fine)');
+  let maxScroll = 0;
+  let travel = 0;
+  let grabOffset = 0;
+  let dragging = false;
+  let pending = false;
+  function update() {
+    pending = false;
+    const height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    maxScroll = Math.max(0, height - window.innerHeight);
+    rail.hidden = !desktop.matches || maxScroll <= 1;
+    if (rail.hidden) return;
+    const track = rail.clientHeight;
+    const size = Math.min(track, Math.max(32, track * window.innerHeight / height));
+    travel = track - size;
+    thumb.style.height = `${size}px`;
+    thumb.style.top = `${travel * Math.min(1, Math.max(0, window.scrollY / maxScroll))}px`;
+    rail.setAttribute('aria-valuenow', String(Math.round(window.scrollY / maxScroll * 100)));
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(update);
+  }
+  function move(clientY) {
+    if (!travel || !maxScroll) return;
+    const top = rail.getBoundingClientRect().top;
+    const position = Math.max(0, Math.min(travel, clientY - top - grabOffset));
+    window.scrollTo({ top: position / travel * maxScroll, behavior: 'instant' });
+    schedule();
+  }
+  rail.addEventListener('pointerdown', (event) => {
+    if (rail.hidden) return;
+    const bounds = thumb.getBoundingClientRect();
+    grabOffset = event.clientY >= bounds.top && event.clientY <= bounds.bottom
+      ? event.clientY - bounds.top : bounds.height / 2;
+    dragging = true;
+    rail.setPointerCapture(event.pointerId);
+    move(event.clientY);
+  });
+  rail.addEventListener('pointermove', (event) => {
+    if (dragging) move(event.clientY);
+  });
+  const stop = () => { dragging = false; };
+  rail.addEventListener('pointerup', stop);
+  rail.addEventListener('pointercancel', stop);
+  rail.addEventListener('keydown', (event) => {
+    const steps = {
+      ArrowDown: 48, ArrowUp: -48,
+      PageDown: window.innerHeight * .85, PageUp: -window.innerHeight * .85,
+      Home: -Infinity, End: Infinity
+    };
+    if (!(event.key in steps)) return;
+    event.preventDefault();
+    const step = steps[event.key];
+    const target = step === Infinity ? maxScroll : step === -Infinity ? 0 : window.scrollY + step;
+    window.scrollTo({ top: Math.max(0, Math.min(maxScroll, target)), behavior: 'instant' });
+  });
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+  if (desktop.addEventListener) desktop.addEventListener('change', schedule);
+  else desktop.addListener(schedule);
+  update();
+})();
+
 /* Su ARSTE i tre ritagli sono RGB; su FAV i tre ritagli sono YMC. */
 (function () {
-  const marks = document.querySelectorAll('.arste-mark, .fav-mark');
+  const marks = document.querySelectorAll('.arste-mark, .fav-glitch');
   if (!marks.length) return;
   const shuffle = (values) => {
     const result = [...values];
@@ -20,7 +102,7 @@
   };
   function glitch(mark) {
     const slices = Array.from(mark.querySelectorAll('.rgb-slice'));
-    const colors = mark.classList.contains('fav-mark')
+    const colors = mark.classList.contains('fav-glitch')
       ? ['#ffff00', '#ff00ff', '#00ffff']
       : ['#ff3b30', '#00ff5a', '#1d5bff'];
     const bands = slices.map((_, index) => {
@@ -54,7 +136,7 @@
     window.setTimeout(() => glitch(mark), 20_000);
   }
   marks.forEach((mark) => window.setTimeout(
-    () => glitch(mark), mark.classList.contains('fav-mark') ? 1_500 : 2_500
+    () => glitch(mark), mark.classList.contains('fav-glitch') ? 1_500 : 2_500
   ));
 })();
 

@@ -18,7 +18,9 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-width: none; }
+body { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 body {
   min-height: 100vh;
@@ -485,15 +487,6 @@ body.arste-home::before { display: none; }
    FAV — cornice della pagina, contenuti caricati da inspo/ e scritta continua
    ============================================================ */
 body.fav-page { --bg: #1a1a1a; position: relative; }
-html.fav-root { scrollbar-width: thin; scrollbar-color: #dedede #1a1a1a; }
-@supports not (scrollbar-color: white black) {
-  html.fav-root::-webkit-scrollbar { width: 10px; }
-  html.fav-root::-webkit-scrollbar-track { background: #1a1a1a; }
-  html.fav-root::-webkit-scrollbar-thumb {
-    background: #dedede; border: 2px solid #1a1a1a; border-radius: 999px;
-  }
-  html.fav-root::-webkit-scrollbar-thumb:hover { background: #fff; }
-}
 body.fav-page::before {
   position: absolute; inset: 14px; display: block;
   border-color: #fff; opacity: .9; z-index: 30;
@@ -518,25 +511,30 @@ body.fav-page::before {
   /* REGOLAZIONI MANUALI: spostamento del titolo e altezza del testo scorrevole. */
   --fav-right: 10vw;
   --fav-down: 50%;
+  --fav-type-size: clamp(6rem, 19vw, 17rem);
   --fav-script-overlap: clamp(24px, 3.5vw, 55px); /* elimina il vuoto tra i caratteri dei due font */
   --fav-script-top: calc(100% + var(--fav-down) - var(--fav-script-overlap));
   position: relative; margin-bottom: clamp(100px, 13vw, 210px);
 }
-.fav-mark {
-  position: relative; z-index: 2; isolation: isolate;
-  width: max-content; margin-left: var(--fav-right); color: #fff;
+.fav-mark, .fav-glitch {
+  width: max-content; color: #fff;
   transform: translateY(var(--fav-down)) scaleX(.79) scaleY(1.15);
   transform-origin: left bottom;
-  font: normal 500 clamp(6rem, 19vw, 17rem)/.87 var(--serif);
+  font: normal 500 var(--fav-type-size)/.87 var(--serif);
   letter-spacing: -.083em; padding-right: .11em;
-  text-shadow: 2px 3px 0 rgba(0,0,0,.4);
 }
-.fav-mark.glitching .rgb-slice { opacity: 1; }
-.fav-mark .ink-yellow { color: #ffff00; }
-.fav-mark .ink-magenta { color: #ff00ff; }
-.fav-mark .ink-cyan { color: #00ffff; }
+.fav-mark { position: relative; z-index: 3; margin-left: var(--fav-right); }
+.fav-glitch {
+  position: absolute; z-index: 1; top: 0; left: var(--fav-right);
+  isolation: isolate; pointer-events: none;
+}
+.fav-glitch-base { visibility: hidden; }
+.fav-glitch.glitching .rgb-slice { opacity: 1; }
+.fav-glitch .ink-yellow { color: #ffff00; }
+.fav-glitch .ink-magenta { color: #ff00ff; }
+.fav-glitch .ink-cyan { color: #00ffff; }
 .fav-marquee {
-  position: absolute; z-index: 1; top: var(--fav-script-top);
+  position: absolute; z-index: 2; top: var(--fav-script-top);
   left: calc(-1 * var(--fav-gutter)); width: 100vw;
   overflow: hidden; white-space: nowrap;
 }
@@ -600,7 +598,7 @@ body.fav-page::before {
   .fav-top { min-height: 0; flex-direction: column; align-items: flex-end; gap: 24px; }
   .fav-page .transmission { position: relative; top: auto; left: auto; align-self: flex-start; max-width: 80vw; }
   .fav-top nav { margin: 0; }
-  .fav-mark { font-size: clamp(6rem, 22vw, 11rem); }
+  .fav-heading { --fav-type-size: clamp(6rem, 22vw, 11rem); }
   .inspo-entry { flex-direction: column; gap: 23px; }
   .inspo-media { width: 100%; max-width: 100%; }
   .inspo-media img, .inspo-media video { max-width: 100%; }
@@ -608,4 +606,22 @@ body.fav-page::before {
 }
 @media (prefers-reduced-motion: reduce) {
   .fav-marquee-track { animation: fav-crawl 85s linear infinite !important; }
+}
+
+/* Solo un rettangolo bianco mobile lungo il bordo: nessuna guida o freccia. */
+.scroll-indicator {
+  position: fixed; z-index: 70; top: 14px; right: 3px; bottom: 14px;
+  width: 10px; background: transparent; touch-action: none;
+  cursor: grab; user-select: none;
+}
+.scroll-indicator:active { cursor: grabbing; }
+.scroll-indicator[hidden] { display: none; }
+.scroll-indicator-thumb {
+  position: absolute; left: 3px; top: 0; width: 4px;
+  min-height: 32px; background: #fff; pointer-events: none;
+}
+.scroll-indicator:focus-visible { outline: none; }
+.scroll-indicator:focus-visible .scroll-indicator-thumb { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 820px), (pointer: coarse) {
+  .scroll-indicator { display: none !important; }
 }
