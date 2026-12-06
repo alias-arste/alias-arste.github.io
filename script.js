@@ -29,6 +29,7 @@
   let pending = false;
   function update() {
     pending = false;
+    if (!desktop.matches) { rail.hidden = true; return; }
     const height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     maxScroll = Math.max(0, height - window.innerHeight);
     rail.hidden = !desktop.matches || maxScroll <= 1;
@@ -222,33 +223,76 @@
   });
 })();
 
-/* Parallasse della home: il gradiente sale con la pagina; i tre elementi
-   scendono al movimento del dito, a velocità diverse. */
+/* Parallasse della home */
 (function () {
   const stage = document.querySelector('.antenna-stage');
   const sticky = stage && stage.querySelector('.antenna-sticky');
-  const aboutWindow = document.querySelector('.about-index');
   if (!sticky) return;
+
+  const ascii = sticky.querySelector('.antenna-ascii');
+  const alias = sticky.querySelector('.arste-alias');
+  const mark = sticky.querySelector('.arste-mark');
+  const about = document.querySelector('.about-index');
+  const aboutAscii = about && about.querySelector('.about-ascii');
+
+  let stageTop = 0;
+  let stageBottom = 0;
+  let aboutTop = 0;
   let pending = false;
+
+  function measure() {
+    stageTop = stage.getBoundingClientRect().top + window.scrollY;
+    stageBottom = stageTop + stage.offsetHeight;
+    aboutTop = about
+      ? about.getBoundingClientRect().top + window.scrollY
+      : 0;
+    requestUpdate();
+  }
+
   function update() {
     pending = false;
-    const scroll = Math.max(0, -stage.getBoundingClientRect().top);
-    sticky.style.setProperty('--ascii-shift', `${(scroll * .06).toFixed(1)}px`);
-    sticky.style.setProperty('--alias-shift', `${(scroll * .19).toFixed(1)}px`);
-    sticky.style.setProperty('--arste-shift', `${(scroll * .14).toFixed(1)}px`);
-    if (aboutWindow) {
-      const inside = Math.max(0, window.innerHeight - aboutWindow.getBoundingClientRect().top);
-      aboutWindow.style.setProperty('--about-ascii-shift', `${Math.min(inside * .12, 160).toFixed(1)}px`);
+    const y = window.scrollY;
+    const scroll = Math.max(0, Math.min(y, stageBottom) - stageTop);
+
+    if (y <= stageBottom) {
+      if (ascii) ascii.style.setProperty(
+        '--ascii-shift', `${scroll * .06}px`
+      );
+      if (alias) alias.style.setProperty(
+        '--alias-shift', `${scroll * .19}px`
+      );
+      if (mark) mark.style.setProperty(
+        '--arste-shift', `${scroll * .14}px`
+      );
+    }
+
+    if (aboutAscii) {
+      const inside = Math.max(0, window.innerHeight + y - aboutTop);
+      aboutAscii.style.setProperty(
+        '--about-ascii-shift', `${Math.min(inside * .12, 160)}px`
+      );
     }
   }
+
   function requestUpdate() {
     if (pending) return;
     pending = true;
-    window.requestAnimationFrame(update);
+    requestAnimationFrame(update);
   }
+
   window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate);
-  update();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(measure).observe(document.body);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(measure);
+  }
+
+  measure();
 })();
 
 /* lavori bloccati: messaggio temporaneo */
