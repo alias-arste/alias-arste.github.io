@@ -11,9 +11,14 @@ La foto quadrata fornita (1773 × 1773 px) è già inclusa nell'archivio
 come mia-foto.webp, nella stessa cartella di index.html. Per cambiarla,
 sostituisci quel file con un'altra immagine WebP mantenendo lo stesso nome.
 Su desktop (larghezza da 900 px) compare, in trasparenza, quando si arriva
-al riquadro di presentazione; la foto sporge dal suo bordo destro. Su
+al riquadro di presentazione. Testo e foto occupano due colonne distinte:
+la foto sta a destra, senza coprire la scritta, e sporge dal bordo. Su
 telefono e schermi più stretti resta nascosta. Puoi cambiare il nome
 nell'attributo src dell'elemento #about-portrait in index.html.
+
+ICONA DEL SITO
+La seconda immagine inviata è inclusa come favicon.webp nella radice
+del sito ed è collegata a index.html, lavori.html e ispirazioni.html.
 
 FOTOGRAFIE
 Le 14 immagini inviate sono già nella cartella antenne, rinominate casualmente
@@ -98,6 +103,7 @@ Il sito non richiede build, framework o installazione.
 PUBBLICAZIONE
 Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
-antenne con 01.webp ... 14.webp. index.html richiama style.css?v=14 e
-script.js?v=14 per evitare la vecchia versione in cache. Dopo la pubblicazione
+antenne con 01.webp ... 14.webp, oltre a mia-foto.webp e favicon.webp.
+index.html richiama style.css?v=15 e script.js?v=15 per evitare la vecchia
+versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).
