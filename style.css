@@ -485,6 +485,15 @@ body.arste-home::before { display: none; }
    FAV — cornice della pagina, contenuti caricati da inspo/ e scritta continua
    ============================================================ */
 body.fav-page { --bg: #1a1a1a; position: relative; }
+html.fav-root { scrollbar-width: thin; scrollbar-color: #dedede #1a1a1a; }
+@supports not (scrollbar-color: white black) {
+  html.fav-root::-webkit-scrollbar { width: 10px; }
+  html.fav-root::-webkit-scrollbar-track { background: #1a1a1a; }
+  html.fav-root::-webkit-scrollbar-thumb {
+    background: #dedede; border: 2px solid #1a1a1a; border-radius: 999px;
+  }
+  html.fav-root::-webkit-scrollbar-thumb:hover { background: #fff; }
+}
 body.fav-page::before {
   position: absolute; inset: 14px; display: block;
   border-color: #fff; opacity: .9; z-index: 30;
@@ -509,7 +518,7 @@ body.fav-page::before {
   /* REGOLAZIONI MANUALI: spostamento del titolo e altezza del testo scorrevole. */
   --fav-right: 10vw;
   --fav-down: 30%;
-  --fav-script-top: 77%;
+  --fav-script-top: calc(100% + var(--fav-down));
   position: relative; margin-bottom: clamp(100px, 13vw, 210px);
 }
 .fav-mark {
@@ -522,10 +531,9 @@ body.fav-page::before {
   text-shadow: 2px 3px 0 rgba(0,0,0,.4);
 }
 .fav-mark.glitching .rgb-slice { opacity: 1; }
-.fav-mark .ink-yellow { color: #fff000; }
-.fav-mark .ink-magenta { color: #ff00a8; }
-.fav-mark .ink-cyan { color: #00dafa; }
-.fav-mark .ink-black { color: #000; }
+.fav-mark .ink-yellow { color: #ffff00; }
+.fav-mark .ink-magenta { color: #ff00ff; }
+.fav-mark .ink-cyan { color: #00ffff; }
 .fav-marquee {
   position: absolute; z-index: 1; top: var(--fav-script-top);
   left: calc(-1 * var(--fav-gutter)); width: 100vw;
@@ -576,6 +584,8 @@ body.fav-page::before {
 }
 .inspo-empty { padding: 1rem 0; font: .8rem/1.6 var(--mono); }
 .fav-footer { margin: 0 clamp(37px, 5vw, 88px); border-top: 1px solid rgba(255,255,255,.5); }
+.fav-footer a { text-decoration: none; }
+.fav-footer a:hover { text-decoration: underline; }
 .fav-page .home-toast {
   left: auto; right: clamp(22px, 4vw, 62px); top: 85px;
   border-color: #fff; background: #fff; color: #1a1a1a;
@@ -589,7 +599,6 @@ body.fav-page::before {
   .fav-top { min-height: 0; flex-direction: column; align-items: flex-end; gap: 24px; }
   .fav-page .transmission { position: relative; top: auto; left: auto; align-self: flex-start; max-width: 80vw; }
   .fav-top nav { margin: 0; }
-  .fav-heading { --fav-script-top: 88%; }
   .fav-mark { font-size: clamp(6rem, 22vw, 11rem); }
   .inspo-entry { flex-direction: column; gap: 23px; }
   .inspo-media { width: 100%; max-width: 100%; }

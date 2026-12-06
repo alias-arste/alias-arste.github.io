@@ -6,7 +6,7 @@
   tick(); setInterval(tick, 1000);
 })();
 
-/* Su ARSTE i tre ritagli sono RGB; su FAV i quattro ritagli sono YMCK. */
+/* Su ARSTE i tre ritagli sono RGB; su FAV i tre ritagli sono YMC. */
 (function () {
   const marks = document.querySelectorAll('.arste-mark, .fav-mark');
   if (!marks.length) return;
@@ -21,7 +21,7 @@
   function glitch(mark) {
     const slices = Array.from(mark.querySelectorAll('.rgb-slice'));
     const colors = mark.classList.contains('fav-mark')
-      ? ['#fff000', '#ff00a8', '#00dafa', '#000000']
+      ? ['#ffff00', '#ff00ff', '#00ffff']
       : ['#ff3b30', '#00ff5a', '#1d5bff'];
     const bands = slices.map((_, index) => {
       const top = 100 * index / slices.length;
@@ -53,7 +53,9 @@
     paint();
     window.setTimeout(() => glitch(mark), 20_000);
   }
-  marks.forEach((mark) => window.setTimeout(() => glitch(mark), 2_500));
+  marks.forEach((mark) => window.setTimeout(
+    () => glitch(mark), mark.classList.contains('fav-mark') ? 1_500 : 2_500
+  ));
 })();
 
 /* linee sottili che collegano i riquadri al titolo (home) */
