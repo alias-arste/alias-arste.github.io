@@ -1,1 +1,0 @@
-layout: null --- {%- assign files = site.static_files | sort: 'path' | reverse -%} {%- assign separator = '' -%} [ {%- for file in files -%} {%- if file.extname == '.txt' -%} {%- if file.path contains '/inspo/' -%} {{ separator }}{{ file.path | jsonify }} {%- assign separator = ',' -%} {%- endif -%} {%- endif -%} {%- endfor -%} ]
