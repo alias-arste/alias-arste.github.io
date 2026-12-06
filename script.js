@@ -493,24 +493,22 @@
   const base = new URL('inspo/', document.baseURI);
 
   async function discoverFiles() {
-    // L'elenco locale funziona anche quando Jekyll e l'API di GitHub non sono disponibili.
-    const knownFiles = [];
+    // Nella pubblicazione con GitHub Actions questo elenco nasce dai file .txt.
     try {
-      const response = await fetch(new URL('list.json', base), { cache: 'no-store' });
+      const response = await fetch(new URL('files.json', base), { cache: 'no-store' });
       if (response.ok) {
         const files = await response.json();
-        if (Array.isArray(files)) knownFiles.push(...files);
+        if (Array.isArray(files)) return files;
       }
-    } catch (_) { /* Prova anche gli elenchi automatici. */ }
-    // Su GitHub Pages Jekyll genera automaticamente l'elenco dei file presenti.
+    } catch (_) { /* La pubblicazione da branch usa Jekyll. */ }
+    // Jekyll pubblica l'elenco automaticamente nello stesso build dei file .txt.
     try {
       const response = await fetch(new URL('files.html', base), { cache: 'no-store' });
       if (response.ok) {
         const files = JSON.parse(await response.text());
         if (Array.isArray(files)) {
-          knownFiles.push(...files.filter((path) => /^\/?inspo\/[^/]+\.txt$/i.test(String(path)))
-            .map((path) => String(path).split('/').pop()));
-          return [...new Set(knownFiles)];
+          return files.filter((path) => /^\/?inspo\/[^/]+\.txt$/i.test(String(path)))
+            .map((path) => String(path).split('/').pop());
         }
       }
     } catch (_) { /* Sito senza Jekyll: usa l'elenco pubblico del repository. */ }
@@ -520,11 +518,11 @@
       });
       if (!response.ok) throw new Error('Elenco non disponibile');
       const entries = await response.json();
-      if (Array.isArray(entries)) knownFiles.push(...entries.filter((entry) => entry.type === 'file').map((entry) => entry.name));
-    } catch (_) {
-      // I file elencati manualmente restano disponibili anche senza l'API.
+      if (Array.isArray(entries)) return entries.filter((entry) => entry.type === 'file').map((entry) => entry.name);
+    } catch (error) {
+      console.warn('Impossibile scoprire le ispirazioni: verifica che GitHub Pages elabori inspo/files.html o che il repository sia pubblico.', error);
     }
-    return [...new Set(knownFiles)];
+    return [];
   }
 
   function parseMetadata(text) {

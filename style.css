@@ -615,7 +615,7 @@ body.fav-page::before {
   .fav-top { min-height: 0; flex-direction: column; align-items: flex-end; gap: 24px; }
   .fav-page .transmission { position: relative; top: auto; left: auto; align-self: flex-start; max-width: 80vw; }
   .fav-top nav { margin: 0; flex-direction: column; align-items: flex-end; gap: 7px; }
-  .fav-top nav .clock { margin-right: 0; }
+  .fav-top nav .clock { order: 4; margin: 3px 0 0; align-self: flex-end; }
   .fav-page .top nav a, .fav-page .top nav button { min-width: 94px; justify-content: center; }
   .fav-heading { --fav-type-size: clamp(6rem, 22vw, 11rem); }
   .inspo-entry, .inspo-entry:nth-of-type(even) { display: flex; flex-direction: column; min-height: 0; gap: 0; }

@@ -53,20 +53,28 @@ Ogni scheda occupa tutta la larghezza e almeno l'altezza dello schermo:
 video e testo si alternano sinistra/destra tra una scheda e la successiva.
 Non ci sono righe puntinate o spazi tra le schede. Sul telefono titolo,
 autore e descrizione stanno sotto il contenuto. Su mobile, in FAV,
-orario e tre pulsanti stanno
-in colonna a destra; in alto a sinistra le frasi continuano a ruotare
+tre pulsanti stanno in colonna a destra e l'orario sotto di essi;
+in alto a sinistra le frasi continuano a ruotare
 ogni 10 secondi. Il pulsante lavori apre nello stesso angolo il riquadro
 con "sono (ancora) troppo timido", anche sopra le frasi. Non serve cambiare
-script.js quando aggiungi file.
-L'elenco inspo/list.json contiene già il file Ninajirachi ed è il modo
-affidabile di pubblicare nuove schede: aggiungi tra virgolette il nome
-del nuovo file .txt alla lista, separandolo con una virgola, per esempio:
-["001 - I Love My Computer.txt", "002 - radio e cemento.txt"]
-Se GitHub Pages usa Jekyll, inspo/files.html elenca automaticamente gli
-altri file .txt; in alternativa il sito consulta il repository GitHub
-pubblico, ma questa seconda strada può non essere disponibile.
-Il file HTML di indice mostra un modello Liquid se aperto direttamente
-dal computer: per provare le nuove schede usa il sito pubblicato.
+script.js né aggiornare elenchi JSON quando aggiungi file.
+L'elenco dei .txt viene creato automaticamente: se GitHub Pages pubblica
+da un branch con Jekyll, inspo/files.html viene compilato a ogni push.
+Se GitHub Pages pubblica tramite Actions, il workflow incluso in
+.github/workflows/publish-fav.yml genera inspo/files.json al momento della
+pubblicazione, senza aggiungerlo al repository. Una volta caricati questi
+file, per ogni nuova scheda basta caricare il .txt in inspo/ e, solo se
+il campo CONTENT indica un file locale, anche quel file in inspo/content/.
+Se il repository è pubblico, il sito può leggere i nomi dall'API GitHub
+come ulteriore alternativa. Il vecchio inspo/list.json non serve più:
+puoi eliminarlo dal repository, anche se lasciarlo non cambia nulla.
+Se pubblichi da un branch ma nel repository c'è un file .nojekyll,
+eliminalo UNA VOLTA per far elaborare a Jekyll inspo/files.html.
+Se invece pubblichi tramite Actions, controlla UNA VOLTA in
+Settings → Pages → Build and deployment che Source sia GitHub Actions:
+il workflow fornito farà il resto a ogni caricamento successivo.
+Per provare l'indice Jekyll usa il sito pubblicato: se apri
+inspo/files.html direttamente dal computer vedrai il modello Liquid.
 
 FOTOGRAFIE
 Le 14 immagini inviate sono già nella cartella antenne, rinominate casualmente
@@ -177,6 +185,6 @@ favicon.webp e favicon-light.webp.
 Se nel repository esiste ancora la vecchia pagina ispirazioni.html,
 eliminala: ora la pagina si chiama fav.html e tutti i link puntano lì.
 index.html e lavori.html richiamano style.css?v=25; fav.html
-richiama style.css?v=28 e script.js?v=28 per evitare la vecchia
+richiama style.css?v=29 e script.js?v=30 per evitare la vecchia
 versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).
