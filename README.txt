@@ -2,9 +2,9 @@ ARSTE — sito statico aggiornato
 
 Apri index.html per vedere la pagina iniziale. Per aggiornare GitHub Pages,
 carica nella radice del tuo repository il contenuto di questo archivio,
-sostituendo index.html, ispirazioni.html, style.css e script.js e aggiungendo
+sostituendo index.html, fav.html, style.css e script.js e aggiungendo
 le cartelle antenne e inspo.
-Le pagine lavori.html e ispirazioni.html sono incluse nel pacchetto completo.
+Le pagine lavori.html e fav.html sono incluse nel pacchetto completo.
 Nella home, 01 mostra il messaggio temporaneo e 02 apre la pagina FAV.
 
 FOTO PERSONALE
@@ -94,7 +94,7 @@ La pagina FAV usa le stesse frasi e un glitch YMC a tre ritagli:
 il primo scatta dopo 1,5 secondi e si ripete ogni 20 secondi.
 con giallo, magenta e ciano saturi. ARSTE nella home conserva il suo
 glitch RGB a tre ritagli. FAV si trova il 10%
-della larghezza dello schermo più a destra e il 30% della propria altezza
+della larghezza dello schermo più a destra e il 50% della propria altezza
 più in basso; i valori sono nella regola .fav-heading in style.css.
 Il testo in corsivo scorre su tutta la larghezza, senza sfumature e senza
 interruzione; parte dal bordo inferiore di FAV e la sua altezza segue
@@ -122,7 +122,7 @@ Se premi 01 compare in alto a sinistra un riquadro bianco che digita
 "sono (ancora) troppo timido". Il riquadro
 scompare dopo tre secondi. I messaggi si cambiano con l'attributo
 data-message del pulsante in index.html. Il cursore del riquadro è uno solo.
-La voce 02, "cose che mi piacciono", apre ispirazioni.html (titolo FAV).
+La voce 02, "cose che mi piacciono", apre fav.html (titolo FAV).
 Le frasi francesi 7 e 29 hanno sintassi e accenti corretti.
 La frase va a capo appena raggiunge metà della larghezza dello schermo.
 Il titolo usa Bodoni Moda in tondo come approssimazione
@@ -146,6 +146,8 @@ Carica i file contenuti nello ZIP, non lo ZIP come singolo file. Nella radice
 del repository devono esserci index.html, style.css, script.js e la cartella
 antenne con 01.webp ... 14.webp, la cartella inspo, mia-foto.webp,
 favicon.webp e favicon-light.webp.
+Se nel repository esiste ancora la vecchia pagina ispirazioni.html,
+eliminala: ora la pagina si chiama fav.html e tutti i link puntano lì.
 index.html richiama style.css?v=16 e script.js?v=16 per evitare la vecchia
 versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).

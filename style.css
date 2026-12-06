@@ -1,7 +1,7 @@
 /* ============================================================
    SITO PERSONALE — blu cobalto, serif stretto, finestre di browser,
    linee sottili, ASCII e glitch a blocchi.
-   Tre temi di pagina: t-blue (home), t-grey (lavori), t-black (ispirazioni).
+   Tre temi di pagina: t-blue (home), t-grey (lavori), t-black (FAV).
    ============================================================ */
 :root {
   --blue: #2e3192;
@@ -237,7 +237,7 @@ body.t-black .page-intro { opacity: .85; }
   100% { opacity: 0; }
 }
 
-/* ispirazioni */
+/* vecchie schede delle pagine interne */
 .insp { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.6rem 1.6rem; align-items: start; }
 .insp .win { background: #f1f1f1; }
 .insp .win:nth-child(1) { grid-column: 1 / span 7; --r: -.4deg; background: #fff; }
@@ -517,7 +517,7 @@ body.fav-page::before {
 .fav-heading {
   /* REGOLAZIONI MANUALI: spostamento del titolo e altezza del testo scorrevole. */
   --fav-right: 10vw;
-  --fav-down: 30%;
+  --fav-down: 50%;
   --fav-script-top: calc(100% + var(--fav-down));
   position: relative; margin-bottom: clamp(100px, 13vw, 210px);
 }
