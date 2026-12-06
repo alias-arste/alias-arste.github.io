@@ -603,7 +603,7 @@ body.fav-page::before {
   white-space: pre-line; overflow-wrap: anywhere;
 }
 .inspo-empty { padding: 1rem 0; font: .8rem/1.6 var(--mono); }
-.fav-footer { margin: 0 clamp(37px, 5vw, 88px); border-top: 1px solid rgba(255,255,255,.5); }
+.fav-footer { margin: 0 clamp(37px, 5vw, 88px); }
 .fav-footer a { text-decoration: none; }
 .fav-footer a:hover { text-decoration: underline; }
 .fav-page .home-toast {
@@ -634,7 +634,7 @@ body.fav-page::before {
   .inspo-entry, .inspo-entry:nth-of-type(even) { display: flex; flex-direction: column; min-height: 0; gap: 0; }
   .inspo-entry:nth-of-type(even) .inspo-media { order: 0; }
   .inspo-entry:nth-of-type(even) .inspo-copy { order: 1; }
-  .inspo-list { border-block: 1px dotted rgba(255,255,255,.85); }
+  .inspo-list { border-bottom: 1px dotted rgba(255,255,255,.85); }
   .inspo-entry:first-of-type .inspo-copy { border-top: 0; }
   .inspo-entry:last-of-type .inspo-copy { border-bottom: 0; }
   .inspo-media { width: 100%; max-width: 100%; min-height: min(54vw, 70svh); }
