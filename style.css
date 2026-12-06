@@ -518,7 +518,8 @@ body.fav-page::before {
   /* REGOLAZIONI MANUALI: spostamento del titolo e altezza del testo scorrevole. */
   --fav-right: 10vw;
   --fav-down: 50%;
-  --fav-script-top: calc(100% + var(--fav-down));
+  --fav-script-overlap: clamp(24px, 3.5vw, 55px); /* elimina il vuoto tra i caratteri dei due font */
+  --fav-script-top: calc(100% + var(--fav-down) - var(--fav-script-overlap));
   position: relative; margin-bottom: clamp(100px, 13vw, 210px);
 }
 .fav-mark {

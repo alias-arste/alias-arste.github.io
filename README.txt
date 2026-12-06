@@ -97,8 +97,9 @@ glitch RGB a tre ritagli. FAV si trova il 10%
 della larghezza dello schermo più a destra e il 50% della propria altezza
 più in basso; i valori sono nella regola .fav-heading in style.css.
 Il testo in corsivo scorre su tutta la larghezza, senza sfumature e senza
-interruzione; parte dal bordo inferiore di FAV e la sua altezza segue
-automaticamente --fav-down. La pagina usa una barra di scorrimento
+interruzione; tocca visivamente il bordo inferiore di FAV grazie a
+--fav-script-overlap, mentre la sua altezza segue --fav-down.
+La pagina usa una barra di scorrimento
 sottile, chiara sul fondo scuro, e il footer riporta TORNA SU ↑.
 Il bordo si chiude
 solo alla fine della pagina. Il pulsante lavori in alto mostra un
