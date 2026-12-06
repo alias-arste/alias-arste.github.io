@@ -31,7 +31,12 @@ DESCRIPTION: Una frase su quello che mi piace di questa immagine.
 CONTENT: radio-e-cemento.webp
 
 Metti radio-e-cemento.webp dentro inspo/content/, poi carica entrambi
-i file su GitHub. CONTENT contiene solo il nome del file, senza percorso.
+i file su GitHub. CONTENT contiene il solo nome del file, senza percorso.
+In alternativa puoi inserire un link diretto a un'immagine, come
+CONTENT: https://example.com/immagine.webp
+oppure un link YouTube, come
+CONTENT: https://www.youtube.com/watch?v=RKybAhTw8iE
+In questi due casi non devi caricare alcun file in inspo/content/.
 Puoi aggiungere più righe alla DESCRIPTION. Le tre etichette TITLE,
 DESCRIPTION e CONTENT devono essere scritte esattamente così.
 I numeri più alti appaiono per primi (002 prima di 001). Il file
@@ -40,7 +45,10 @@ Puoi usare come contenuto immagini (WebP, PNG, JPG, GIF, AVIF, SVG),
 video (MP4, WebM), audio (MP3, OGG, WAV, M4A), PDF, HTML e TXT.
 Su desktop il contenuto è a sinistra e si adatta alla propria dimensione;
 titolo corsivo e descrizione sono a destra. Sul telefono la descrizione
-sta sotto il contenuto. Non serve cambiare script.js quando aggiungi file.
+sta sotto il contenuto. Su mobile, in FAV, orario e tre pulsanti stanno
+in colonna a destra; in alto a sinistra appare fissa la frase
+"sono (ancora) troppo timido". Non serve cambiare script.js quando
+aggiungi file.
 GitHub Pages, se usa la pubblicazione standard, genera automaticamente
 l'elenco tramite inspo/files.html; con pubblicazione senza Jekyll il sito
 prova a leggere i nomi dal repository pubblico alias-arste.github.io.
@@ -112,7 +120,8 @@ il glitch YMC è dietro la scritta in movimento, che a sua volta è
 dietro alle lettere bianche di FAV.
 
 PERSONALIZZAZIONE
-Il testo di presentazione è in index.html. Le frasi sono nell'elenco
+Il testo di presentazione in index.html inizia con
+"vorrei solo disegnare e tatuare.". Le frasi sono nell'elenco
 «phrases» di script.js: sono inserite tutte le 36 frasi numerate.
 Al caricamento, la somma delle cifre dell'ora locale HH:MM:SS modulo 36
 sceglie la prima frase (resto 0 → numero 1). Le successive sono
@@ -154,7 +163,7 @@ antenne con 01.webp ... 14.webp, la cartella inspo, mia-foto.webp,
 favicon.webp e favicon-light.webp.
 Se nel repository esiste ancora la vecchia pagina ispirazioni.html,
 eliminala: ora la pagina si chiama fav.html e tutti i link puntano lì.
-index.html, lavori.html e fav.html richiamano style.css?v=24 e
-script.js?v=24 per evitare la vecchia
+index.html, lavori.html e fav.html richiamano style.css?v=25 e
+script.js?v=25 per evitare la vecchia
 versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).

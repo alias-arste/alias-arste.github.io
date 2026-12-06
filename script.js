@@ -485,7 +485,7 @@
   });
 })();
 
-/* FAV: ogni scheda nasce da un .txt numerato in inspo/ e da un file content/. */
+/* FAV: metadati in inspo/, contenuto locale oppure URL di immagini/YouTube. */
 (function () {
   const list = document.getElementById('inspo-list');
   if (!list) return;
@@ -527,23 +527,60 @@
         data.DESCRIPTION += `\n${line.trim()}`;
       }
     }
-    if (!data.TITLE || !data.DESCRIPTION || !data.CONTENT ||
-        !/^[^/\\?#]+\.[^/\\?#]+$/.test(data.CONTENT) || data.CONTENT.startsWith('.')) {
-      throw new Error('Servono TITLE, DESCRIPTION e CONTENT (solo il nome del file).');
+    const external = /^https?:\/\//i.test(data.CONTENT || '');
+    const localFile = /^[^/\\?#]+\.[^/\\?#]+$/.test(data.CONTENT || '') && !data.CONTENT.startsWith('.');
+    if (!data.TITLE || !data.DESCRIPTION || !data.CONTENT || (!external && !localFile)) {
+      throw new Error('Servono TITLE, DESCRIPTION e CONTENT (nome file o URL https).');
     }
     return data;
   }
 
   async function contentElement(data) {
     const name = data.CONTENT;
-    const url = new URL(`content/${encodeURIComponent(name)}`, base).href;
-    const extension = name.split('.').pop().toLowerCase();
+    const external = /^https?:\/\//i.test(name);
+    const address = external ? new URL(name) : new URL(`content/${encodeURIComponent(name)}`, base);
+    const url = address.href;
+    const extension = address.pathname.split('.').pop().toLowerCase();
     let node;
-    if (['png', 'jpg', 'jpeg', 'webp', 'gif', 'avif', 'svg'].includes(extension)) {
+    const hostname = address.hostname.replace(/^(www|m)\./, '').toLowerCase();
+    if (external && ['youtube.com', 'youtube-nocookie.com', 'youtu.be'].includes(hostname)) {
+      const parts = address.pathname.split('/').filter(Boolean);
+      const id = hostname === 'youtu.be' ? parts[0]
+        : parts[0] === 'watch' ? address.searchParams.get('v')
+        : ['embed', 'shorts', 'live'].includes(parts[0]) ? parts[1] : null;
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error(`Link YouTube non valido: ${name}`);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'youtube-embed';
+      const iframe = document.createElement('iframe');
+      iframe.title = data.TITLE;
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}`;
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'apri su YouTube ↗';
+      wrapper.append(iframe, link);
+      return wrapper;
+    }
+    const localFormats = ['mp4', 'webm', 'mov', 'mp3', 'ogg', 'wav', 'm4a', 'pdf', 'html', 'htm', 'txt'];
+    if ((external && !localFormats.includes(extension)) ||
+        ['png', 'jpg', 'jpeg', 'webp', 'gif', 'avif', 'svg'].includes(extension)) {
       node = document.createElement('img');
       node.alt = data.TITLE;
       node.loading = 'lazy';
       node.src = url;
+      if (external) node.addEventListener('error', () => {
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'apri immagine ↗';
+        node.replaceWith(link);
+      }, { once: true });
     } else if (['mp4', 'webm', 'mov'].includes(extension)) {
       node = document.createElement('video');
       node.controls = true;
