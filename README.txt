@@ -49,14 +49,15 @@ senza numero funziona, ma si ordina dopo i file numerati. Il file
 inspo/ESEMPIO.txt è solo una guida e non appare nel sito.
 Puoi usare come contenuto immagini (WebP, PNG, JPG, GIF, AVIF, SVG),
 video (MP4, WebM), audio (MP3, OGG, WAV, M4A), PDF, HTML e TXT.
-Ogni scheda occupa tutta la larghezza; titolo e contenuto iniziano alla
-stessa altezza. Due sottili linee puntinate proseguono dal bordo superiore
-e inferiore del contenuto verso il bordo esterno del lato con il testo.
+Ogni scheda occupa tutta la larghezza; titolo, autore e descrizione
+formano un gruppo centrato verticalmente sul contenuto. Solo la prima
+scheda ha una linea puntinata sopra e solo l'ultima ne ha una sotto;
+le linee partono dal bordo del contenuto verso il lato del testo.
 Video e testo si alternano sinistra/destra tra una scheda e la successiva.
-Non ci sono spazi tra le schede. Sul telefono titolo,
+Non ci sono linee né spazi tra le schede. Sul telefono titolo,
 autore e descrizione stanno sotto il contenuto. Su mobile, in FAV,
 tre pulsanti stanno in colonna a destra e l'orario sotto di essi;
-in alto a sinistra le frasi continuano a ruotare
+le frasi ruotano affianco ai pulsanti, occupando lo spazio a sinistra,
 ogni 10 secondi. Il pulsante lavori apre nello stesso angolo il riquadro
 con "sono (ancora) troppo timido", anche sopra le frasi. Non serve cambiare
 script.js né aggiornare elenchi JSON quando aggiungi file.
@@ -187,6 +188,6 @@ favicon.webp e favicon-light.webp.
 Se nel repository esiste ancora la vecchia pagina ispirazioni.html,
 eliminala: ora la pagina si chiama fav.html e tutti i link puntano lì.
 index.html e lavori.html richiamano style.css?v=25; fav.html
-richiama style.css?v=30 e script.js?v=30 per evitare la vecchia
+richiama style.css?v=31 e script.js?v=30 per evitare la vecchia
 versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).
