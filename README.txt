@@ -188,7 +188,20 @@ antenne con 01.webp ... 14.webp, la cartella inspo, mia-foto.webp,
 favicon.webp e favicon-light.webp.
 Se nel repository esiste ancora la vecchia pagina ispirazioni.html,
 eliminala: ora la pagina si chiama fav.html e tutti i link puntano lì.
-index.html e lavori.html richiamano style.css?v=25; fav.html
+La home usa style.css?v=34 e script.js?v=34; lavori.html usa v=25; fav.html
 richiama style.css?v=33 e script.js?v=30 per evitare la vecchia
 versione in cache. Dopo la pubblicazione
 aggiorna la pagina con Ctrl+F5 (su Mac Cmd+Shift+R).
+
+SCROLL HOME SU MOBILE
+Sotto 821 px la sezione iniziale è alta 175svh invece di 220svh: il passaggio
+al contenuto è più corto. La parallasse usa posizioni misurate solo quando
+cambia il layout e aggiorna direttamente i tre elementi. La barra desktop
+non calcola più le dimensioni della pagina durante lo scroll mobile.
+
+IMMAGINI FAV DESKTOP
+Le immagini riempiono il 55% della larghezza partendo dal bordo esterno,
+senza altezza massima. Le schede alternate condividono quindi il 10%
+della larghezza dello schermo, mantenendo le proporzioni originali.
+CONTENT con i.pinimg.com indica direttamente un’immagine. Un indirizzo
+pinterest.com/pin/ o pin.it indica invece la pagina del pin.

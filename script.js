@@ -223,75 +223,51 @@
   });
 })();
 
-/* Parallasse della home */
+/* Parallasse della home: il gradiente sale con la pagina; i tre elementi
+   scendono al movimento del dito, a velocità diverse. */
 (function () {
   const stage = document.querySelector('.antenna-stage');
   const sticky = stage && stage.querySelector('.antenna-sticky');
+  const aboutWindow = document.querySelector('.about-index');
   if (!sticky) return;
-
   const ascii = sticky.querySelector('.antenna-ascii');
   const alias = sticky.querySelector('.arste-alias');
   const mark = sticky.querySelector('.arste-mark');
-  const about = document.querySelector('.about-index');
-  const aboutAscii = about && about.querySelector('.about-ascii');
-
+  const aboutAscii = aboutWindow && aboutWindow.querySelector('.about-ascii');
   let stageTop = 0;
   let stageBottom = 0;
   let aboutTop = 0;
-  let pending = false;
-
   function measure() {
     stageTop = stage.getBoundingClientRect().top + window.scrollY;
     stageBottom = stageTop + stage.offsetHeight;
-    aboutTop = about
-      ? about.getBoundingClientRect().top + window.scrollY
-      : 0;
+    aboutTop = aboutWindow ? aboutWindow.getBoundingClientRect().top + window.scrollY : 0;
     requestUpdate();
   }
-
+  let pending = false;
   function update() {
     pending = false;
-    const y = window.scrollY;
-    const scroll = Math.max(0, Math.min(y, stageBottom) - stageTop);
-
-    if (y <= stageBottom) {
-      if (ascii) ascii.style.setProperty(
-        '--ascii-shift', `${scroll * .06}px`
-      );
-      if (alias) alias.style.setProperty(
-        '--alias-shift', `${scroll * .19}px`
-      );
-      if (mark) mark.style.setProperty(
-        '--arste-shift', `${scroll * .14}px`
-      );
+    const scrollY = window.scrollY;
+    const scroll = Math.max(0, Math.min(scrollY, stageBottom) - stageTop);
+    if (scrollY <= stageBottom) {
+      if (ascii) ascii.style.setProperty('--ascii-shift', `${(scroll * .06).toFixed(1)}px`);
+      if (alias) alias.style.setProperty('--alias-shift', `${(scroll * .19).toFixed(1)}px`);
+      if (mark) mark.style.setProperty('--arste-shift', `${(scroll * .14).toFixed(1)}px`);
     }
-
     if (aboutAscii) {
-      const inside = Math.max(0, window.innerHeight + y - aboutTop);
-      aboutAscii.style.setProperty(
-        '--about-ascii-shift', `${Math.min(inside * .12, 160)}px`
-      );
+      const inside = Math.max(0, window.innerHeight + scrollY - aboutTop);
+      aboutAscii.style.setProperty('--about-ascii-shift', `${Math.min(inside * .12, 160).toFixed(1)}px`);
     }
   }
-
   function requestUpdate() {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(update);
+    window.requestAnimationFrame(update);
   }
-
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
-
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(measure).observe(document.body);
-  }
-
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(measure);
-  }
-
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   measure();
 })();
 
@@ -621,6 +597,8 @@
       node = document.createElement('img');
       node.alt = data.TITLE;
       node.loading = 'lazy';
+      node.decoding = 'async';
+      node.referrerPolicy = 'no-referrer';
       node.src = url;
       if (external) node.addEventListener('error', () => {
         const link = document.createElement('a');
@@ -670,7 +648,19 @@
   }
 
   async function makeEntry(filename) {
-    const response = await fetch(new URL(encodeURIComponent(filename), base));
+    let response;
+    try {
+      response = await fetch(new URL(encodeURIComponent(filename), base), { cache: 'no-store' });
+    } catch (_) { /* Prova la copia presente nel repository. */ }
+    if (!response || !response.ok) {
+      response = await fetch(
+        `https://api.github.com/repos/alias-arste/alias-arste.github.io/contents/inspo/${encodeURIComponent(filename)}`,
+        {
+          headers: { Accept: 'application/vnd.github.raw+json' },
+          cache: 'no-store'
+        }
+      );
+    }
     if (!response.ok) throw new Error(`File non trovato: ${filename}`);
     const data = parseMetadata(await response.text());
     const entry = document.createElement('article');
