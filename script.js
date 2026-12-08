@@ -511,34 +511,48 @@
   if (!list) return;
   const filenamePattern = /\.txt$/i;
   const base = new URL('inspo/', document.baseURI);
+  function normalizeFiles(files) {
+    if (!Array.isArray(files)) return [];
+    return [...new Set(files.map((item) => {
+      const path = typeof item === 'string' ? item : item && item.type === 'file' ? item.name : '';
+      return String(path || '').replace(/^\/?inspo\//, '');
+    }).filter((name) => filenamePattern.test(name) &&
+      !name.includes('/') && !name.includes('\\') && name.toLowerCase() !== 'esempio.txt'))];
+  }
+  async function fetchInspo(url, options = {}) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(url, { ...options, cache: 'no-store', signal: controller.signal });
+      const text = await response.text();
+      return { ok: response.ok, text: async () => text, json: async () => JSON.parse(text) };
+    } finally { clearTimeout(timer); }
+  }
 
   async function discoverFiles() {
     // Nella pubblicazione con GitHub Actions questo elenco nasce dai file .txt.
     try {
-      const response = await fetch(new URL('files.json', base), { cache: 'no-store' });
+      const response = await fetchInspo(new URL('files.json', base));
       if (response.ok) {
-        const files = await response.json();
-        if (Array.isArray(files)) return files;
+        const files = normalizeFiles(await response.json());
+        if (files.length) return files;
       }
     } catch (_) { /* La pubblicazione da branch usa Jekyll. */ }
     // Jekyll pubblica l'elenco automaticamente nello stesso build dei file .txt.
     try {
-      const response = await fetch(new URL('files.html', base), { cache: 'no-store' });
+      const response = await fetchInspo(new URL('files.html', base));
       if (response.ok) {
-        const files = JSON.parse(await response.text());
-        if (Array.isArray(files)) {
-          return files.filter((path) => /^\/?inspo\/[^/]+\.txt$/i.test(String(path)))
-            .map((path) => String(path).split('/').pop());
-        }
+        const files = normalizeFiles(JSON.parse(await response.text()));
+        if (files.length) return files;
       }
     } catch (_) { /* Sito senza Jekyll: usa l'elenco pubblico del repository. */ }
     try {
-      const response = await fetch('https://api.github.com/repos/alias-arste/alias-arste.github.io/contents/inspo', {
+      const response = await fetchInspo('https://api.github.com/repos/alias-arste/alias-arste.github.io/contents/inspo', {
         headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store'
       });
       if (!response.ok) throw new Error('Elenco non disponibile');
       const entries = await response.json();
-      if (Array.isArray(entries)) return entries.filter((entry) => entry.type === 'file').map((entry) => entry.name);
+      return normalizeFiles(entries);
     } catch (error) {
       console.warn('Impossibile scoprire le ispirazioni: verifica che GitHub Pages elabori inspo/files.html o che il repository sia pubblico.', error);
     }
@@ -650,10 +664,10 @@
   async function makeEntry(filename) {
     let response;
     try {
-      response = await fetch(new URL(encodeURIComponent(filename), base), { cache: 'no-store' });
+      response = await fetchInspo(new URL(encodeURIComponent(filename), base));
     } catch (_) { /* Prova la copia presente nel repository. */ }
     if (!response || !response.ok) {
-      response = await fetch(
+      response = await fetchInspo(
         `https://api.github.com/repos/alias-arste/alias-arste.github.io/contents/inspo/${encodeURIComponent(filename)}`,
         {
           headers: { Accept: 'application/vnd.github.raw+json' },
@@ -699,7 +713,13 @@
         if (bNumber) return 1;
         return b.localeCompare(a);
       });
-    if (!files.length) return;
+    if (!files.length) {
+      const notice = document.createElement('p');
+      notice.className = 'inspo-empty';
+      notice.textContent = 'Le ispirazioni non sono ancora disponibili. Riprova tra poco.';
+      list.append(notice);
+      return;
+    }
     const results = await Promise.allSettled(files.map(makeEntry));
     const fragment = document.createDocumentFragment();
     let failed = 0;
