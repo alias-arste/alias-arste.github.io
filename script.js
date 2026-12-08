@@ -39,6 +39,10 @@
     travel = track - size;
     thumb.style.height = `${size}px`;
     thumb.style.top = `${travel * Math.min(1, Math.max(0, window.scrollY / maxScroll))}px`;
+    const thumbBounds = thumb.getBoundingClientRect();
+    const beneath = document.elementFromPoint(window.innerWidth - 18,
+      Math.max(0, Math.min(window.innerHeight - 1, thumbBounds.top + thumbBounds.height / 2)));
+    thumb.style.background = beneath && beneath.closest('.inspo-light') ? '#111' : '#fff';
     rail.setAttribute('aria-valuenow', String(Math.round(window.scrollY / maxScroll * 100)));
   }
   function schedule() {
@@ -560,21 +564,37 @@
   }
 
   function parseMetadata(text) {
-    const data = {};
+    const data = { sections: [] };
+    let section = {};
     let field = '';
     for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
       const match = line.match(/^(TITLE|AUTHOR|DESCRIPTION|CONTENT)\s*:\s*(.*)$/i);
       if (match) {
         field = match[1].toUpperCase();
-        data[field] = match[2].trim();
+        if (field === 'TITLE' || field === 'AUTHOR') {
+          data[field] = match[2].trim();
+        } else {
+          if (field === 'DESCRIPTION' && section.CONTENT) {
+            data.sections.push(section);
+            section = {};
+          }
+          if (field === 'CONTENT' && section.CONTENT) {
+            throw new Error('Ogni CONTENT aggiuntivo deve avere prima la sua DESCRIPTION.');
+          }
+          section[field] = match[2].trim();
+        }
       } else if (field === 'DESCRIPTION' && line.trim()) {
-        data.DESCRIPTION += `\n${line.trim()}`;
+        section.DESCRIPTION += `\n${line.trim()}`;
       }
     }
-    const external = /^https?:\/\//i.test(data.CONTENT || '');
-    const localFile = /^[^/\\?#]+\.[^/\\?#]+$/.test(data.CONTENT || '') && !data.CONTENT.startsWith('.');
-    if (!data.TITLE || !data.DESCRIPTION || !data.CONTENT || (!external && !localFile)) {
-      throw new Error('Servono TITLE, DESCRIPTION e CONTENT (nome file o URL https).');
+    if (section.DESCRIPTION || section.CONTENT) data.sections.push(section);
+    if (!data.TITLE || !data.sections.length) throw new Error('Servono TITLE e almeno una coppia DESCRIPTION / CONTENT.');
+    for (const [index, item] of data.sections.entries()) {
+      const external = /^https?:\/\//i.test(item.CONTENT || '');
+      const localFile = /^[^/\\?#]+\.[^/\\?#]+$/.test(item.CONTENT || '') && !item.CONTENT.startsWith('.');
+      if (!item.DESCRIPTION || !item.CONTENT || (!external && !localFile)) {
+        throw new Error(`Blocco ${index + 1}: servono DESCRIPTION e CONTENT (nome file o URL https).`);
+      }
     }
     return data;
   }
@@ -677,27 +697,63 @@
     }
     if (!response.ok) throw new Error(`File non trovato: ${filename}`);
     const data = parseMetadata(await response.text());
-    const entry = document.createElement('article');
-    entry.className = 'inspo-entry';
+    const group = document.createElement('article');
+    group.className = 'inspo-group';
+    const rows = await Promise.all(data.sections.map((section, index) => makeSection(data, section, index)));
+    group.append(...rows);
+    return group;
+  }
+
+  async function makeSection(data, section, index) {
+    const entry = document.createElement('section');
+    entry.className = 'inspo-entry' + (index % 2 ? ' inspo-light' : '');
+    if (index % 2) {
+      const frame = document.createElement('span');
+      frame.className = 'inspo-frame-stroke';
+      frame.setAttribute('aria-hidden', 'true');
+      entry.append(frame);
+    }
     const media = document.createElement('div');
     media.className = 'inspo-media';
-    media.append(await contentElement(data));
+    media.append(await contentElement({ ...section, TITLE: data.TITLE }));
     const copy = document.createElement('div');
-    copy.className = 'inspo-copy';
-    const heading = document.createElement('h2');
-    heading.textContent = data.TITLE;
-    copy.append(heading);
-    if (data.AUTHOR) {
-      const author = document.createElement('p');
-      author.className = 'inspo-author';
-      author.textContent = data.AUTHOR;
-      copy.append(author);
+    copy.className = 'inspo-copy' + (index > 0 ? ' inspo-copy-secondary' : '');
+    if (index === 0) {
+      const heading = document.createElement('h2');
+      heading.textContent = data.TITLE;
+      copy.append(heading);
+      if (data.AUTHOR) {
+        const author = document.createElement('p');
+        author.className = 'inspo-author';
+        author.textContent = data.AUTHOR;
+        copy.append(author);
+      }
     }
     const description = document.createElement('p');
     description.className = 'inspo-description';
-    description.textContent = data.DESCRIPTION;
+    description.textContent = section.DESCRIPTION;
     copy.append(description);
     entry.append(media, copy);
+    function alignLines() {
+      const content = media.firstElementChild;
+      if (!entry.isConnected || !content) return;
+      const bounds = entry.getBoundingClientRect();
+      const image = content.getBoundingClientRect();
+      const onRight = entry.closest('.inspo-group').matches(':nth-of-type(even)');
+      const left = onRight ? 0 : image.right - bounds.left;
+      const width = onRight ? image.left - bounds.left : bounds.right - image.right;
+      entry.style.setProperty('--line-left', `${Math.max(0, left)}px`);
+      entry.style.setProperty('--line-width', `${Math.max(0, width)}px`);
+      entry.style.setProperty('--line-top', `${image.top - bounds.top}px`);
+      entry.style.setProperty('--line-bottom', `${image.bottom - bounds.top}px`);
+    }
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(alignLines);
+      observer.observe(entry);
+      observer.observe(media);
+      if (media.firstElementChild) observer.observe(media.firstElementChild);
+    }
+    media.addEventListener('load', alignLines, true);
     return entry;
   }
 
