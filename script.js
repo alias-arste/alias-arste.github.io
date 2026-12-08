@@ -568,28 +568,43 @@
     let section = {};
     let field = '';
     for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
-      const match = line.match(/^(TITLE|AUTHOR|DESCRIPTION|CONTENT)\s*:\s*(.*)$/i);
+      const match = line.match(/^(TITLE|AUTHOR|DESCRIPTION|CONTENTS|CONTENT)\s*:\s*(.*)$/i);
       if (match) {
         field = match[1].toUpperCase();
         if (field === 'TITLE' || field === 'AUTHOR') {
           data[field] = match[2].trim();
         } else {
-          if (field === 'DESCRIPTION' && section.CONTENT) {
+          if (field === 'DESCRIPTION' && (section.CONTENT || section.CONTENTS)) {
             data.sections.push(section);
             section = {};
           }
-          if (field === 'CONTENT' && section.CONTENT) {
-            throw new Error('Ogni CONTENT aggiuntivo deve avere prima la sua DESCRIPTION.');
+          if ((field === 'CONTENT' || field === 'CONTENTS') && (section.CONTENT || section.CONTENTS)) {
+            throw new Error('Ogni CONTENT o CONTENTS aggiuntivo deve avere prima la sua DESCRIPTION.');
           }
           section[field] = match[2].trim();
         }
       } else if (field === 'DESCRIPTION' && line.trim()) {
         section.DESCRIPTION += `\n${line.trim()}`;
+      } else if (field === 'CONTENTS' && line.trim()) {
+        section.CONTENTS += `\n${line.trim()}`;
       }
     }
-    if (section.DESCRIPTION || section.CONTENT) data.sections.push(section);
+    if (section.DESCRIPTION || section.CONTENT || section.CONTENTS) data.sections.push(section);
     if (!data.TITLE || !data.sections.length) throw new Error('Servono TITLE e almeno una coppia DESCRIPTION / CONTENT.');
     for (const [index, item] of data.sections.entries()) {
+      if (item.CONTENTS) {
+        item.SOURCES = item.CONTENTS.split(/[\n,]+/).map((name) => name.trim().replace(/^[-*]\s+/, '')).filter(Boolean);
+        if (!item.DESCRIPTION || !item.SOURCES.length) throw new Error(`Blocco ${index + 1}: servono DESCRIPTION e almeno un'immagine in CONTENTS.`);
+        for (const source of item.SOURCES) {
+          const external = /^https?:\/\//i.test(source);
+          const local = /^[^/\\?#]+\.[^/\\?#]+$/.test(source) && !source.startsWith('.');
+          const path = external ? new URL(source).pathname : source;
+          if ((!external && !local) || !/\.(jpe?g|png|webp|gif|avif|svg)$/i.test(path)) {
+            throw new Error(`CONTENTS richiede file immagine o URL diretti: ${source}`);
+          }
+        }
+        continue;
+      }
       const external = /^https?:\/\//i.test(item.CONTENT || '');
       const localFile = /^[^/\\?#]+\.[^/\\?#]+$/.test(item.CONTENT || '') && !item.CONTENT.startsWith('.');
       if (!item.DESCRIPTION || !item.CONTENT || (!external && !localFile)) {
@@ -600,6 +615,51 @@
   }
 
   async function contentElement(data) {
+    if (data.SOURCES) {
+      const slideshow = document.createElement('div');
+      slideshow.className = 'inspo-slideshow';
+      slideshow.setAttribute('role', 'group');
+      slideshow.setAttribute('aria-label', data.TITLE);
+      const slides = data.SOURCES.map((source, index) => {
+        const slide = document.createElement('img');
+        slide.alt = `${data.TITLE} — ${index + 1} di ${data.SOURCES.length}`;
+        slide.decoding = 'async';
+        slide.referrerPolicy = 'no-referrer';
+        slide.hidden = index !== 0;
+        if (index === 0) slide.addEventListener('load', () => {
+          if (slide.naturalWidth && slide.naturalHeight) {
+            slideshow.style.aspectRatio = `${slide.naturalWidth} / ${slide.naturalHeight}`;
+          }
+        });
+        slide.src = /^https?:\/\//i.test(source) ? source : new URL(`content/${encodeURIComponent(source)}`, base).href;
+        slideshow.append(slide);
+        return slide;
+      });
+      let active = 0;
+      let timer;
+      function stop() { clearInterval(timer); timer = undefined; }
+      function start() {
+        if (timer || slides.length < 2) return;
+        timer = setInterval(() => {
+          if (document.hidden) return;
+          let next = active;
+          for (let offset = 1; offset < slides.length; offset++) {
+            const candidate = (active + offset) % slides.length;
+            if (slides[candidate].complete && slides[candidate].naturalWidth) { next = candidate; break; }
+          }
+          if (next === active) return;
+          slides[active].hidden = true;
+          slides[next].hidden = false;
+          active = next;
+        }, 3000);
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) start(); else stop();
+        }).observe(slideshow);
+      } else start();
+      return slideshow;
+    }
     const name = data.CONTENT;
     const external = /^https?:\/\//i.test(name);
     const address = external ? new URL(name) : new URL(`content/${encodeURIComponent(name)}`, base);
