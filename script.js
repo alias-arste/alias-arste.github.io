@@ -39,10 +39,6 @@
     travel = track - size;
     thumb.style.height = `${size}px`;
     thumb.style.top = `${travel * Math.min(1, Math.max(0, window.scrollY / maxScroll))}px`;
-    const thumbBounds = thumb.getBoundingClientRect();
-    const beneath = document.elementFromPoint(window.innerWidth - 18,
-      Math.max(0, Math.min(window.innerHeight - 1, thumbBounds.top + thumbBounds.height / 2)));
-    thumb.style.background = beneath && beneath.closest('.inspo-light') ? '#111' : '#fff';
     rail.setAttribute('aria-valuenow', String(Math.round(window.scrollY / maxScroll * 100)));
   }
   function schedule() {
@@ -564,38 +560,27 @@
   }
 
   function parseMetadata(text) {
-    const data = { sections: [] };
-    let section = {};
+    const data = {};
     let field = '';
     for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
       const match = line.match(/^(TITLE|AUTHOR|DESCRIPTION|CONTENTS|CONTENT)\s*:\s*(.*)$/i);
       if (match) {
         field = match[1].toUpperCase();
-        if (field === 'TITLE' || field === 'AUTHOR') {
-          data[field] = match[2].trim();
-        } else {
-          if (field === 'DESCRIPTION' && (section.CONTENT || section.CONTENTS)) {
-            data.sections.push(section);
-            section = {};
-          }
-          if ((field === 'CONTENT' || field === 'CONTENTS') && (section.CONTENT || section.CONTENTS)) {
-            throw new Error('Ogni CONTENT o CONTENTS aggiuntivo deve avere prima la sua DESCRIPTION.');
-          }
-          section[field] = match[2].trim();
+        if (Object.prototype.hasOwnProperty.call(data, field) ||
+            (field === 'CONTENT' && 'CONTENTS' in data) ||
+            (field === 'CONTENTS' && 'CONTENT' in data)) {
+          throw new Error('Usa un solo TITLE, una sola DESCRIPTION e CONTENT oppure CONTENTS. Per una sequenza elenca le immagini sotto CONTENTS.');
         }
-      } else if (field === 'DESCRIPTION' && line.trim()) {
-        section.DESCRIPTION += `\n${line.trim()}`;
-      } else if (field === 'CONTENTS' && line.trim()) {
-        section.CONTENTS += `\n${line.trim()}`;
+        data[field] = match[2].trim();
+      } else if ((field === 'DESCRIPTION' || field === 'CONTENTS') && line.trim()) {
+        data[field] += `\n${line.trim()}`;
       }
     }
-    if (section.DESCRIPTION || section.CONTENT || section.CONTENTS) data.sections.push(section);
-    if (!data.TITLE || !data.sections.length) throw new Error('Servono TITLE e almeno una coppia DESCRIPTION / CONTENT.');
-    for (const [index, item] of data.sections.entries()) {
-      if (item.CONTENTS) {
-        item.SOURCES = item.CONTENTS.split(/[\n,]+/).map((name) => name.trim().replace(/^[-*]\s+/, '')).filter(Boolean);
-        if (!item.DESCRIPTION || !item.SOURCES.length) throw new Error(`Blocco ${index + 1}: servono DESCRIPTION e almeno un'immagine in CONTENTS.`);
-        for (const source of item.SOURCES) {
+    if (!data.TITLE || !data.DESCRIPTION) throw new Error('Servono TITLE e DESCRIPTION.');
+      if (data.CONTENTS) {
+        data.SOURCES = data.CONTENTS.split(/[\n,]+/).map((name) => name.trim().replace(/^[-*]\s+/, '')).filter(Boolean);
+        if (!data.DESCRIPTION || !data.SOURCES.length) throw new Error(`Blocco 1: servono DESCRIPTION e almeno un'immagine in CONTENTS.`);
+        for (const source of data.SOURCES) {
           const external = /^https?:\/\//i.test(source);
           const local = /^[^/\\?#]+\.[^/\\?#]+$/.test(source) && !source.startsWith('.');
           const path = external ? new URL(source).pathname : source;
@@ -603,14 +588,13 @@
             throw new Error(`CONTENTS richiede file immagine o URL diretti: ${source}`);
           }
         }
-        continue;
+        return data;
       }
-      const external = /^https?:\/\//i.test(item.CONTENT || '');
-      const localFile = /^[^/\\?#]+\.[^/\\?#]+$/.test(item.CONTENT || '') && !item.CONTENT.startsWith('.');
-      if (!item.DESCRIPTION || !item.CONTENT || (!external && !localFile)) {
-        throw new Error(`Blocco ${index + 1}: servono DESCRIPTION e CONTENT (nome file o URL https).`);
+      const external = /^https?:\/\//i.test(data.CONTENT || '');
+      const localFile = /^[^/\\?#]+\.[^/\\?#]+$/.test(data.CONTENT || '') && !data.CONTENT.startsWith('.');
+      if (!data.DESCRIPTION || !data.CONTENT || (!external && !localFile)) {
+        throw new Error(`Blocco 1: servono DESCRIPTION e CONTENT (nome file o URL https).`);
       }
-    }
     return data;
   }
 
@@ -625,7 +609,8 @@
         slide.alt = `${data.TITLE} — ${index + 1} di ${data.SOURCES.length}`;
         slide.decoding = 'async';
         slide.referrerPolicy = 'no-referrer';
-        slide.hidden = index !== 0;
+        slide.classList.toggle('is-active', index === 0);
+        slide.setAttribute('aria-hidden', String(index !== 0));
         if (index === 0) slide.addEventListener('load', () => {
           if (slide.naturalWidth && slide.naturalHeight) {
             slideshow.style.aspectRatio = `${slide.naturalWidth} / ${slide.naturalHeight}`;
@@ -637,9 +622,21 @@
       });
       let active = 0;
       let timer;
-      function stop() { clearInterval(timer); timer = undefined; }
+      let visible = false;
+      function activate(index) {
+        slides[active].classList.remove('is-active');
+        slides[active].setAttribute('aria-hidden', 'true');
+        active = index;
+        slides[active].classList.add('is-active');
+        slides[active].setAttribute('aria-hidden', 'false');
+      }
+      function stop() {
+        clearInterval(timer);
+        timer = undefined;
+        activate(0);
+      }
       function start() {
-        if (timer || slides.length < 2) return;
+        if (timer || slides.length < 2 || document.hidden) return;
         timer = setInterval(() => {
           if (document.hidden) return;
           let next = active;
@@ -648,16 +645,18 @@
             if (slides[candidate].complete && slides[candidate].naturalWidth) { next = candidate; break; }
           }
           if (next === active) return;
-          slides[active].hidden = true;
-          slides[next].hidden = false;
-          active = next;
+          activate(next);
         }, 3000);
       }
       if ('IntersectionObserver' in window) {
         new IntersectionObserver((entries) => {
-          if (entries[0].isIntersecting) start(); else stop();
+          visible = entries[0].isIntersecting;
+          if (visible) start(); else stop();
         }).observe(slideshow);
-      } else start();
+      } else { visible = true; start(); }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop(); else if (visible) start();
+      });
       return slideshow;
     }
     const name = data.CONTENT;
@@ -759,26 +758,18 @@
     const data = parseMetadata(await response.text());
     const group = document.createElement('article');
     group.className = 'inspo-group';
-    const rows = await Promise.all(data.sections.map((section, index) => makeSection(data, section, index)));
-    group.append(...rows);
+    group.append(await makeSection(data));
     return group;
   }
 
-  async function makeSection(data, section, index) {
+  async function makeSection(data) {
     const entry = document.createElement('section');
-    entry.className = 'inspo-entry' + (index % 2 ? ' inspo-light' : '');
-    if (index % 2) {
-      const frame = document.createElement('span');
-      frame.className = 'inspo-frame-stroke';
-      frame.setAttribute('aria-hidden', 'true');
-      entry.append(frame);
-    }
+    entry.className = 'inspo-entry';
     const media = document.createElement('div');
     media.className = 'inspo-media';
-    media.append(await contentElement({ ...section, TITLE: data.TITLE }));
+    media.append(await contentElement(data));
     const copy = document.createElement('div');
-    copy.className = 'inspo-copy' + (index > 0 ? ' inspo-copy-secondary' : '');
-    if (index === 0) {
+    copy.className = 'inspo-copy';
       const heading = document.createElement('h2');
       heading.textContent = data.TITLE;
       copy.append(heading);
@@ -788,10 +779,9 @@
         author.textContent = data.AUTHOR;
         copy.append(author);
       }
-    }
     const description = document.createElement('p');
     description.className = 'inspo-description';
-    description.textContent = section.DESCRIPTION;
+    description.textContent = data.DESCRIPTION;
     copy.append(description);
     entry.append(media, copy);
     function alignLines() {
