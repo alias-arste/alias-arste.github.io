@@ -4,7 +4,14 @@ DESCRIPTION: "save me from being stupid" è una tortura da seguire ma è una ver
 CONTENT: IMG_6258.jpeg
 
 DESCRIPTION: ci sono spesse volte delle animazioni non anime, sono infatti di ispirazione russa. non sempre mi fanno impazzire, di fianco ce ne sono alcune davvero carine.
-CONTENTS: download (7).jpg, Gertrud final room.jpg, Puella Magi Madoka Magica the Movie_ Rebellion (1).jpg, Puella Magi Madoka Magica the Movie_ Rebellion.jpg
+CONTENTS:
+download (7).jpg
+Gertrud final room.jpg
+Puella Magi Madoka Magica the Movie_ Rebellion (1).jpg
+Puella Magi Madoka Magica the Movie_ Rebellion.jpg
 
 DESCRIPTION: è visivamente overstimolante.
-CONTENTS: download (9).jpg, download (8).jpg, {9FC69A64-0567-495B-8E5C-F75F4469992F}.png
+CONTENTS:
+download (9).jpg
+download (8).jpg
+{9FC69A64-0567-495B-8E5C-F75F4469992F}.png
