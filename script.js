@@ -353,7 +353,7 @@
     { number: 18, text: 'the rape of everything decent' },
     { number: 19, text: 'where did you learn such a bold wink' },
     { number: 20, text: 'me and my computer hanging out until late' },
-    { number: 21, text: 'LDF, I\'ll Always Love You' },
+    { number: 21, text: 'can i call you mom?' },
     { number: 22, text: 'bomba latina' },
     { number: 23, text: 'Come to Daddy' },
     { number: 24, text: 'Windowlicker' },
