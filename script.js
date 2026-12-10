@@ -369,6 +369,7 @@
     { number: 34, text: 'Digeridoo' },
     { number: 35, text: 'the way it melts, i want to melt into you' },
     { number: 36, text: 'msmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsms' },
+    { number: 36, text: 'slapped en la boca' },
   ];
   const timeDigits = new Date().toLocaleTimeString('it-IT', { hour12: false }).match(/\d/g) || [];
   const digitSum = timeDigits.reduce((sum, digit) => sum + Number(digit), 0);
