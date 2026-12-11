@@ -357,7 +357,7 @@
     { number: 22, text: 'bomba latina' },
     { number: 23, text: 'Come to Daddy' },
     { number: 24, text: 'Windowlicker' },
-    { number: 25, text: 'Cock|ver10' },
+    { number: 25, text: 'cock\\ver10' },
     { number: 26, text: 'cotton candy majin buu soft pink matter close my eyes and fall into you pleasure over matter' },
     { number: 27, text: '@@@@@' },
     { number: 28, text: 'all the scars you can see they\'re permanent i am not' },
